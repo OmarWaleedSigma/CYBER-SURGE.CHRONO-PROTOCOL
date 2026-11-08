@@ -47,19 +47,6 @@ This project is configured with [`vercel.json`](file:///d:/Omar/My Games With An
 ### 🚀 Character Roster & Progression System
 Select your chassis before deploying into the simulation. Defeating **Cyber-Titans (Bosses)** permanently saves your progress and unlocks advanced combat prototypes!
 
-1. **🚀 VANGUARD-01 (Base 1)**:
-   - Balanced assault chassis, dual rapid pulse lasers, standard chrono-warp capacitor.
-2. **⏳ CHRONO-WRAITH (Base 2)**:
-   - Hyper-speed interceptor (+35% maneuvering speed, 40% reduced chrono-dilation energy drain) with sleek forward-swept wings.
-3. **🛡️ TITAN-AEGIS (Base 3)**:
-   - Heavy armored platform boasting 160 HP, inherent +1 multishot bullet spread, and heavy plated dreadnought hull.
-4. **🛸 HIVE-SENTINEL (Unlocked at 1 Titan Defeat)**:
-   - Tactical drone carrier deploying with **2 Sentinel companion drones** orbiting right from the start + 15% inherent critical strike chance.
-5. **⚡ VOID-PHANTOM (Unlocked at 2 Titan Defeats)**:
-   - Dark energy particle shredder with **+45% attack speed** and **built-in armor penetration**.
-
----
-
 ### 🚀 Core Mechanics & Features
 1. **Dynamic Web Audio Synthesizer**: Fully algorithmic retro synthwave basslines, arpeggios, laser zaps, heal chimes, and impact reverberations created dynamically via Web Audio API oscillators (no external MP3/WAV assets needed!).
 2. **Complete Healing & Sustenance System**:
