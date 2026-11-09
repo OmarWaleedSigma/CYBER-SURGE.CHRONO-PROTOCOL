@@ -1,5 +1,5 @@
 // Comprehensive Character Roster (32+ Unique Combat Chassis)
-// Grouped by Tech Archetypes with distinct visual shapes, weapon mechanics, and stat balances
+// Each ship has explicit PROS (Advantages), CONS (Disadvantages), visual styling, and custom vector shapes
 
 export const CHARACTERS = [
   // --- BASE CHASSIS (UNLOCKED BY DEFAULT - 0 BOSSES REQUIRED) ---
@@ -9,8 +9,10 @@ export const CHARACTERS = [
     subtitle: 'Standard Assault Strike-Craft',
     icon: '🚀',
     bossesRequired: 0,
-    desc: 'Balanced quantum prototype equipped with dual rapid cannons and standard chrono-warp capacitor.',
-    perk: 'STANDARD STATS • BALANCED SPEED',
+    desc: 'Balanced quantum prototype equipped with dual rapid pulse cannons.',
+    pros: 'Evenly distributed speed, armor and fire rate. Low learning curve.',
+    cons: 'No specialized extreme strengths; relies on rogue upgrades.',
+    perk: 'BALANCED PLATFORM • NO DOWNSIDES',
     stats: {
       color: '#00f0ff',
       coreColor: '#ff007f',
@@ -30,8 +32,10 @@ export const CHARACTERS = [
     subtitle: 'Temporal Dilation Interceptor',
     icon: '⏳',
     bossesRequired: 0,
-    desc: 'Specialized chronomancer with 40% increased warp efficiency and hyper-speed thrusters, but fragile hull.',
-    perk: '+35% SPEED • 40% TIME-WARP EFFICIENCY • 80 HP',
+    desc: 'Specialized chronomancer with superior warp efficiency and thrusters.',
+    pros: '+35% Movement Speed and 40% slower Chrono-Warp energy drain.',
+    cons: '-20% Max Hull HP (80 HP); takes significant damage if trapped.',
+    perk: '+35% SPEED • 40% TIME-WARP EFFICIENCY',
     stats: {
       color: '#00ffaa',
       coreColor: '#00f0ff',
@@ -51,8 +55,10 @@ export const CHARACTERS = [
     subtitle: 'Heavy Dreadnought Platform',
     icon: '🛡️',
     bossesRequired: 0,
-    desc: 'Heavily armored titan sporting reinforced armor nanites and built-in triple forward cannons at the cost of agility.',
-    perk: '160 HP • +1 INHERENT MULTISHOT • -15% SPEED',
+    desc: 'Fortified juggernaut sporting reinforced armor plates and built-in triple forward cannons.',
+    pros: 'Massive 160 HP pool and inherent +1 Multishot weapon spread.',
+    cons: '-16% Movement Speed and +20% Chrono-Warp energy consumption.',
+    perk: '160 HP • +1 MULTISHOT • HEAVY ARMOR',
     stats: {
       color: '#ffb700',
       coreColor: '#ff0055',
@@ -72,19 +78,21 @@ export const CHARACTERS = [
     subtitle: 'High-Frequency Beam Scout',
     icon: '⚡',
     bossesRequired: 0,
-    desc: 'Rapid reconnaissance vessel optimized for sustained light plasma barrages and responsive steering.',
-    perk: '+20% ATTACK SPEED • +10% MOVEMENT SPEED',
+    desc: 'Light reconnaissance vessel tuned for rapid sustained needle volleys.',
+    pros: '+25% Attack Speed and +10% Thruster velocity.',
+    cons: 'Slightly reduced base bullet impact damage (-3 dmg).',
+    perk: '+25% FIRE RATE • +10% SPEED',
     stats: {
       color: '#00e1ff',
       coreColor: '#ffffff',
       maxHp: 90,
       baseSpeed: 420,
-      fireRateBonus: 0.2,
-      bulletDamageBonus: -2,
+      fireRateBonus: 0.25,
+      bulletDamageBonus: -3,
       multishotBonus: 0,
       startingDrone: 0,
       warpCostMult: 0.95,
-      shape: 'phantom'
+      shape: 'needle'
     }
   },
 
@@ -96,7 +104,9 @@ export const CHARACTERS = [
     icon: '🛸',
     bossesRequired: 1,
     desc: 'Deploys onto the battlefield escorted by two automated Sentinel companion drones.',
-    perk: 'STARTS WITH 2 SENTINEL DRONES • +15% CRIT',
+    pros: 'Starts with 2 autonomous Sentinel defense drones and +15% Crit chance.',
+    cons: 'Slightly reduced direct main-gun projectile impact.',
+    perk: '2 SENTINEL DRONES • +15% CRIT',
     stats: {
       color: '#ff00ff',
       coreColor: '#ffe600',
@@ -117,18 +127,20 @@ export const CHARACTERS = [
     icon: '🔥',
     bossesRequired: 1,
     desc: 'Thermal reactors pump superheated matter into projectiles for devastating burst damage.',
-    perk: '+10 BULLET DAMAGE • +15% BULLET VELOCITY',
+    pros: '+12 Raw Bullet Damage per hit; shreds armored targets.',
+    cons: '-10% Fire Rate cooldown; requires precise, measured aiming.',
+    perk: '+12 BULLET DAMAGE • HIGH SINGLE TARGET BURST',
     stats: {
       color: '#ff4400',
       coreColor: '#ffe600',
       maxHp: 105,
       baseSpeed: 370,
-      fireRateBonus: -0.05,
-      bulletDamageBonus: 10,
+      fireRateBonus: -0.1,
+      bulletDamageBonus: 12,
       multishotBonus: 0,
       startingDrone: 0,
       warpCostMult: 1.05,
-      shape: 'titan'
+      shape: 'delta'
     }
   },
   {
@@ -138,7 +150,9 @@ export const CHARACTERS = [
     icon: '🗡️',
     bossesRequired: 2,
     desc: 'Experimental dark-energy craft capable of devastating hyper-rapid piercing plasma volleys.',
-    perk: '+45% FIRERATE • INHERENT +1 PIERCING • HIGH RECOIL',
+    pros: '+45% Attack Speed and inherent +1 Armor Penetration.',
+    cons: 'High thruster drift and fragile hull plating (90 HP).',
+    perk: '+45% FIRE RATE • INHERENT +1 PENETRATION',
     stats: {
       color: '#ff0055',
       coreColor: '#ffffff',
@@ -159,18 +173,20 @@ export const CHARACTERS = [
     icon: '💉',
     bossesRequired: 2,
     desc: 'Equipped with synthetic bioreactors that automatically purify and stitch damaged hull plating.',
-    perk: '+120 MAX HP • DROPS MORE FREQUENT REPAIR NANITES',
+    pros: '+125 Max HP and doubles the field drop rate of Nanite Repair packs.',
+    cons: 'Standard attack speed; relies on survival attrition rather than burst.',
+    perk: '125 HP • 2X FIELD REPAIR DROP CHANCE',
     stats: {
       color: '#00ff77',
       coreColor: '#ffffff',
-      maxHp: 120,
+      maxHp: 125,
       baseSpeed: 360,
       fireRateBonus: 0,
       bulletDamageBonus: 0,
       multishotBonus: 0,
       startingDrone: 0,
       warpCostMult: 0.9,
-      shape: 'hive'
+      shape: 'cross'
     }
   },
   {
@@ -180,7 +196,9 @@ export const CHARACTERS = [
     icon: '🌀',
     bossesRequired: 3,
     desc: 'Fires heavy radial twin spread bursts, obliterating encroaching swarm waves instantly.',
-    perk: '+2 INHERENT MULTISHOT • WIDE CONE SPREAD',
+    pros: '+2 Inherent Multishot cone coverage clearing entire screen sectors.',
+    cons: 'High energy recoil slows turn rates slightly.',
+    perk: '+2 MULTISHOT SPREAD • MASSIVE CONE',
     stats: {
       color: '#00bbff',
       coreColor: '#ff00aa',
@@ -191,7 +209,7 @@ export const CHARACTERS = [
       multishotBonus: 2,
       startingDrone: 0,
       warpCostMult: 1.1,
-      shape: 'titan'
+      shape: 'cruiser'
     }
   },
   {
@@ -201,7 +219,9 @@ export const CHARACTERS = [
     icon: '🥷',
     bossesRequired: 3,
     desc: 'Aerodynamic carbon-composite airframe granting ultra-maneuverability and boosted critical strikes.',
-    perk: '+40% SPEED • +30% CRITICAL HIT CHANCE',
+    pros: '+40% Speed and +30% Critical Hit Chance with 2.5x multipliers.',
+    cons: 'Low 85 HP; a single heavy boss barrage can be fatal.',
+    perk: '+40% SPEED • +30% CRITICAL STRIKES',
     stats: {
       color: '#7000ff',
       coreColor: '#00f0ff',
@@ -212,7 +232,7 @@ export const CHARACTERS = [
       multishotBonus: 0,
       startingDrone: 0,
       warpCostMult: 0.7,
-      shape: 'wraith'
+      shape: 'shuriken'
     }
   },
 
@@ -224,7 +244,9 @@ export const CHARACTERS = [
     icon: '💥',
     bossesRequired: 4,
     desc: 'Zero-point magnetic condenser cuts EMP blast cooldown in half and widens shockwave radius.',
-    perk: '-50% EMP COOLDOWN • +40% EMP RADIUS',
+    pros: '-50% EMP Shockwave Cooldown and +40% blast stun radius.',
+    cons: 'Standard main cannon DPS.',
+    perk: '-50% EMP RECHARGE • +40% EMP RADIUS',
     stats: {
       color: '#ffe600',
       coreColor: '#00f0ff',
@@ -235,7 +257,7 @@ export const CHARACTERS = [
       multishotBonus: 0,
       startingDrone: 0,
       warpCostMult: 0.85,
-      shape: 'arrow'
+      shape: 'ring'
     }
   },
   {
@@ -245,7 +267,9 @@ export const CHARACTERS = [
     icon: '🏰',
     bossesRequired: 4,
     desc: 'Impenetrable tungsten plating absorbs immense punishment without compromising core reactor stability.',
-    perk: '200 MAX HP • HIGH COLLISION RESISTANCE',
+    pros: 'Immense 200 Max HP with heavy armor and +1 Multishot.',
+    cons: 'Lowest agility in the fleet (300 base speed); difficult to weave narrow gaps.',
+    perk: '200 HP • CITADEL PLATING • +1 MULTISHOT',
     stats: {
       color: '#94a3b8',
       coreColor: '#ff0055',
@@ -256,7 +280,7 @@ export const CHARACTERS = [
       multishotBonus: 1,
       startingDrone: 0,
       warpCostMult: 1.3,
-      shape: 'titan'
+      shape: 'citadel'
     }
   },
   {
@@ -266,7 +290,9 @@ export const CHARACTERS = [
     icon: '🌌',
     bossesRequired: 5,
     desc: 'Bends space-time continuum effortlessly; time-dilation warp consumes 60% less energy.',
-    perk: '60% CHRONO-WARP EFFICIENCY • RAPID RECHARGE',
+    pros: 'Time-dilation drains 60% less energy; weave through bullet hell effortlessly.',
+    cons: 'Slightly reduced base hull integrity (95 HP).',
+    perk: '60% WARP EFFICIENCY • RAPID DRIVE CHARGE',
     stats: {
       color: '#38bdf8',
       coreColor: '#c084fc',
@@ -287,7 +313,9 @@ export const CHARACTERS = [
     icon: '👑',
     bossesRequired: 5,
     desc: 'Deploys directly with 3 orbiting auto-targeting Sentinel defense drones.',
-    perk: 'STARTS WITH 3 SENTINEL DRONES • 110 HP',
+    pros: 'Deploys with 3 Sentinel Drones auto-sniping all surrounding threats.',
+    cons: 'Wider ship hitbox makes dodging dense sniper lasers harder.',
+    perk: '3 SENTINEL DRONES • 110 HP',
     stats: {
       color: '#ec4899',
       coreColor: '#facc15',
@@ -308,7 +336,9 @@ export const CHARACTERS = [
     icon: '☠️',
     bossesRequired: 6,
     desc: 'Fires high-caliber plasma bolts that natively pierce up to 2 targets in succession.',
-    perk: 'INHERENT +2 PENETRATION • +8 BULLET DAMAGE',
+    pros: 'Inherent +2 Plasma Penetration tearing through stacked enemy ranks.',
+    cons: 'Takes +10% more damage from point-blank collisions.',
+    perk: 'INHERENT +2 PIERCING • +8 DAMAGE',
     stats: {
       color: '#ef4444',
       coreColor: '#f59e0b',
@@ -319,7 +349,7 @@ export const CHARACTERS = [
       multishotBonus: 0,
       startingDrone: 0,
       warpCostMult: 0.9,
-      shape: 'phantom'
+      shape: 'reaper'
     }
   },
   {
@@ -329,7 +359,9 @@ export const CHARACTERS = [
     icon: '🏎️',
     bossesRequired: 6,
     desc: 'The fastest chassis in existence, capable of breaking conventional barrier speeds.',
-    perk: '+60% FLIGHT SPEED • INSTANT DIRECTION SHIFTS',
+    pros: '+55% Base Speed (580); outruns every projectile in the matrix.',
+    cons: 'Paper-thin hull (75 HP); requires expert precision piloting.',
+    perk: '+55% SPEED • HYPER-ACCELERATION',
     stats: {
       color: '#22c55e',
       coreColor: '#06b6d4',
@@ -340,17 +372,19 @@ export const CHARACTERS = [
       multishotBonus: 0,
       startingDrone: 0,
       warpCostMult: 0.65,
-      shape: 'wraith'
+      shape: 'needle'
     }
   },
   {
     id: 'scatter_king',
     name: 'GATLING-SURGE',
-    subtitle: 'Rotary Rotary Vulcan Interceptor',
+    subtitle: 'Rotary Vulcan Interceptor',
     icon: '💥',
     bossesRequired: 7,
     desc: 'Chamber rotary laser cannons emit high-rate wall-of-lead volleys.',
-    perk: '+60% ATTACK SPEED • +1 MULTISHOT',
+    pros: '+60% Attack Speed and +1 Multishot; floods the screen with lasers.',
+    cons: 'Bullet damage per individual pellet is reduced (-2 dmg).',
+    perk: '+60% FIRE RATE • +1 MULTISHOT',
     stats: {
       color: '#fbbf24',
       coreColor: '#dc2626',
@@ -361,7 +395,7 @@ export const CHARACTERS = [
       multishotBonus: 1,
       startingDrone: 0,
       warpCostMult: 1.0,
-      shape: 'arrow'
+      shape: 'gatling'
     }
   },
   {
@@ -371,7 +405,9 @@ export const CHARACTERS = [
     icon: '🩸',
     bossesRequired: 7,
     desc: 'Harvests life energy from downed hostile targets, replenishing hull structural integrity.',
-    perk: 'HIGH NANITE DROP RATE • +10 HP PER DROP',
+    pros: 'High nanite drop rates; heals +10 HP extra per collected nanite.',
+    cons: 'Slightly higher time-warp energy depletion.',
+    perk: 'MAXIMUM HEALING SIPHON • HIGH SUSTAIN',
     stats: {
       color: '#e11d48',
       coreColor: '#ffe4e6',
@@ -394,6 +430,8 @@ export const CHARACTERS = [
     icon: '⚔️',
     bossesRequired: 8,
     desc: 'Balanced pinnacle of offensive aerospace engineering. Excels across all combat vectors.',
+    pros: '+15% Speed, +25% Fire Rate, and inherent +1 Multishot.',
+    cons: 'Requires 8 boss defeats to unlock.',
     perk: '+15% SPEED • +25% FIRE RATE • +1 MULTISHOT',
     stats: {
       color: '#60a5fa',
@@ -405,7 +443,7 @@ export const CHARACTERS = [
       multishotBonus: 1,
       startingDrone: 0,
       warpCostMult: 0.8,
-      shape: 'arrow'
+      shape: 'valkyrie'
     }
   },
   {
@@ -415,6 +453,8 @@ export const CHARACTERS = [
     icon: '☀️',
     bossesRequired: 8,
     desc: 'Harnesses miniature fusion cores to unleash searing high-intensity sunburst bolts.',
+    pros: '+15 Heavy Bullet Damage and +20% Critical strike chance.',
+    cons: 'Slower rate of fire; misses cost substantial DPS.',
     perk: '+15 BULLET DAMAGE • +20% CRIT CHANCE',
     stats: {
       color: '#f97316',
@@ -426,7 +466,7 @@ export const CHARACTERS = [
       multishotBonus: 0,
       startingDrone: 0,
       warpCostMult: 0.9,
-      shape: 'titan'
+      shape: 'delta'
     }
   },
   {
@@ -435,8 +475,10 @@ export const CHARACTERS = [
     subtitle: 'Holographic Disruption Craft',
     icon: '👥',
     bossesRequired: 9,
-    desc: 'Emits deceptive sensor signatures; enemies experience targeting inaccuracy.',
-    perk: '+35% DODGE INVULNERABILITY • HIGH AGILITY',
+    desc: 'Emits deceptive sensor signatures; grants extended invulnerability frames.',
+    pros: '+50% Longer hit invulnerability window and 1 starting decoy drone.',
+    cons: 'Fragile 90 HP chassis.',
+    perk: 'EXTENDED INVULNERABILITY • HIGH AGILITY',
     stats: {
       color: '#a855f7',
       coreColor: '#06b6d4',
@@ -457,7 +499,9 @@ export const CHARACTERS = [
     icon: '🌩️',
     bossesRequired: 9,
     desc: 'Discharges crackling lightning sparks that electrocute surrounding drone formations.',
-    perk: '+30% CRIT DAMAGE • FASTER PROJECTILE VELOCITY',
+    pros: '+30% Critical strike damage and accelerated bullet velocity.',
+    cons: 'Unsteady weapon kickback.',
+    perk: '+30% CRIT DAMAGE • LIGHTNING BOLT SPEED',
     stats: {
       color: '#38bdf8',
       coreColor: '#ffffff',
@@ -468,7 +512,7 @@ export const CHARACTERS = [
       multishotBonus: 0,
       startingDrone: 0,
       warpCostMult: 0.8,
-      shape: 'phantom'
+      shape: 'shuriken'
     }
   },
   {
@@ -478,7 +522,9 @@ export const CHARACTERS = [
     icon: '🐋',
     bossesRequired: 10,
     desc: 'A floating dreadnought monstrosity. Shrugs off boss ordnance with 220 Max HP.',
-    perk: '220 MAX HP • +2 MULTISHOT • DENSE BULLET WALL',
+    pros: 'Colossal 220 HP, +2 Multishot, and 1 escort drone.',
+    cons: 'Extremely slow base speed (290); cannot dodge wide radial rings.',
+    perk: '220 HP • +2 MULTISHOT • DREADNOUGHT',
     stats: {
       color: '#0284c7',
       coreColor: '#e11d48',
@@ -489,7 +535,7 @@ export const CHARACTERS = [
       multishotBonus: 2,
       startingDrone: 1,
       warpCostMult: 1.25,
-      shape: 'titan'
+      shape: 'citadel'
     }
   },
   {
@@ -499,7 +545,9 @@ export const CHARACTERS = [
     icon: '🕳️',
     bossesRequired: 10,
     desc: 'Manipulates local gravitational wells to pull repair powerups from extreme distances.',
-    perk: 'MASSIVE POWERUP MAGNET • 50% WARP EFFICIENCY',
+    pros: '3x Powerup pickup attraction radius and 50% warp cost efficiency.',
+    cons: 'Average standard weaponry output.',
+    perk: 'GRAVITATIONAL MAGNET • 50% WARP EFFICIENCY',
     stats: {
       color: '#4f46e5',
       coreColor: '#ec4899',
@@ -510,7 +558,7 @@ export const CHARACTERS = [
       multishotBonus: 0,
       startingDrone: 0,
       warpCostMult: 0.5,
-      shape: 'hive'
+      shape: 'ring'
     }
   },
   {
@@ -520,7 +568,9 @@ export const CHARACTERS = [
     icon: '⌛',
     bossesRequired: 11,
     desc: 'Operates in perpetual pseudo-dilation; moves at light speed while world time creeps.',
-    perk: '70% CHRONO EFFICIENCY • +40% BASE VELOCITY',
+    pros: '70% Chrono-Warp efficiency and +40% base thruster speed.',
+    cons: 'Slightly vulnerable if time-warp energy reaches zero.',
+    perk: '70% TIME-WARP EFFICIENCY • +40% SPEED',
     stats: {
       color: '#10b981',
       coreColor: '#38bdf8',
@@ -541,7 +591,9 @@ export const CHARACTERS = [
     icon: '🐝',
     bossesRequired: 12,
     desc: 'The apex carrier chassis. Controls a swarm of 4 orbiting Sentinel guardians.',
-    perk: 'STARTS WITH 4 SENTINEL DRONES • 120 HP',
+    pros: 'Deploys with 4 Sentinel Companion Drones auto-firing in all directions.',
+    cons: 'Requires 12 boss victories to synthesize.',
+    perk: '4 SENTINEL DRONES • 120 HP',
     stats: {
       color: '#fb7185',
       coreColor: '#facc15',
@@ -562,7 +614,9 @@ export const CHARACTERS = [
     icon: '👻',
     bossesRequired: 12,
     desc: 'Phases partially out of physical reality, ignoring substantial projectile collisions.',
-    perk: '+50% DODGE WINDOW • +35% FIRE RATE',
+    pros: '+50% Extended hit dodge invulnerability and +35% fire rate.',
+    cons: '90 HP maximum hull integrity.',
+    perk: '+50% INVULNERABILITY WINDOW • +35% FIRE RATE',
     stats: {
       color: '#93c5fd',
       coreColor: '#c084fc',
@@ -585,6 +639,8 @@ export const CHARACTERS = [
     icon: '⭐',
     bossesRequired: 14,
     desc: 'Synthesizes all known offensive matrices into one unified unstoppable chassis.',
+    pros: '+2 Inherent Multishot, +30% Fire Rate, +8 Damage, 1 Sentinel Drone.',
+    cons: 'Demands mastery over 14 boss encounters.',
     perk: '+2 MULTISHOT • +30% FIRERATE • 130 HP',
     stats: {
       color: '#fbbf24',
@@ -596,7 +652,7 @@ export const CHARACTERS = [
       multishotBonus: 2,
       startingDrone: 1,
       warpCostMult: 0.75,
-      shape: 'arrow'
+      shape: 'valkyrie'
     }
   },
   {
@@ -606,7 +662,9 @@ export const CHARACTERS = [
     icon: '🔮',
     bossesRequired: 16,
     desc: 'Harnesses black hole singularity physics to obliterate entire screen sectors.',
-    perk: '+20 DAMAGE • INHERENT +2 PIERCE • HIGH IMPACT',
+    pros: '+20 Bullet Damage, +2 Penetration, and +1 Multishot.',
+    cons: 'High projectile screen shake.',
+    perk: '+20 DAMAGE • INHERENT +2 PIERCE',
     stats: {
       color: '#8b5cf6',
       coreColor: '#f43f5e',
@@ -617,7 +675,7 @@ export const CHARACTERS = [
       multishotBonus: 1,
       startingDrone: 0,
       warpCostMult: 0.7,
-      shape: 'phantom'
+      shape: 'reaper'
     }
   },
   {
@@ -627,7 +685,9 @@ export const CHARACTERS = [
     icon: '🎖️',
     bossesRequired: 18,
     desc: 'Golden solar hull plating practically impervious to routine system disruptions.',
-    perk: '250 MAX HP • AUTO-REGENERATION • +10 DAMAGE',
+    pros: '250 Max HP, 2 Sentinel Drones, and +10 Base Damage.',
+    cons: 'Slower maneuvering speed (360).',
+    perk: '250 HP • 2 SENTINEL DRONES • +10 DAMAGE',
     stats: {
       color: '#facc15',
       coreColor: '#ea580c',
@@ -638,7 +698,7 @@ export const CHARACTERS = [
       multishotBonus: 1,
       startingDrone: 2,
       warpCostMult: 0.9,
-      shape: 'titan'
+      shape: 'citadel'
     }
   },
   {
@@ -648,7 +708,9 @@ export const CHARACTERS = [
     icon: '👁️',
     bossesRequired: 20,
     desc: 'The crowning achievement of cybernetics. Rewrites simulation parameters at will.',
-    perk: 'ALL STATS SUPER-CHARGED • 5 SENTINEL DRONES',
+    pros: '5 Sentinel companion drones, +50% fire rate, +18 damage, 70% warp efficiency.',
+    cons: 'The ultimate summit unlock (20 bosses defeated).',
+    perk: 'ALL STATS OVERCHARGED • 5 SENTINEL DRONES',
     stats: {
       color: '#ffffff',
       coreColor: '#00f0ff',
@@ -659,7 +721,7 @@ export const CHARACTERS = [
       multishotBonus: 2,
       startingDrone: 5,
       warpCostMult: 0.3,
-      shape: 'phantom'
+      shape: 'god'
     }
   }
 ];

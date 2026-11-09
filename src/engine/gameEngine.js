@@ -850,6 +850,157 @@ class Player {
       ctx.moveTo(16, 0);
       ctx.lineTo(24, 0);
       ctx.stroke();
+    } else if (shape === 'needle') {
+      // Long Needle Dart
+      ctx.beginPath();
+      ctx.moveTo(26, 0);
+      ctx.lineTo(-16, -6);
+      ctx.lineTo(-10, 0);
+      ctx.lineTo(-16, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Side stabilizer fins
+      ctx.strokeStyle = '#ffe600';
+      ctx.beginPath();
+      ctx.moveTo(-4, -6);
+      ctx.lineTo(-12, -14);
+      ctx.moveTo(-4, 6);
+      ctx.lineTo(-12, 14);
+      ctx.stroke();
+    } else if (shape === 'delta') {
+      // Broad Heavy Delta Wing
+      ctx.beginPath();
+      ctx.moveTo(20, 0);
+      ctx.lineTo(-16, -20);
+      ctx.lineTo(-10, 0);
+      ctx.lineTo(-16, 20);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Dual thruster exhausts
+      ctx.strokeRect(-16, -14, 4, 8);
+      ctx.strokeRect(-16, 6, 4, 8);
+    } else if (shape === 'cross') {
+      // Medical Cruiser Cross
+      ctx.beginPath();
+      ctx.moveTo(20, 0);
+      ctx.lineTo(6, -6);
+      ctx.lineTo(6, -16);
+      ctx.lineTo(-6, -16);
+      ctx.lineTo(-6, -6);
+      ctx.lineTo(-18, 0);
+      ctx.lineTo(-6, 6);
+      ctx.lineTo(-6, 16);
+      ctx.lineTo(6, 16);
+      ctx.lineTo(6, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (shape === 'shuriken') {
+      // Ninja Shuriken 4-point Blade
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const a1 = (i * Math.PI) / 2;
+        const a2 = a1 + Math.PI / 4;
+        const x1 = Math.cos(a1) * 22;
+        const y1 = Math.sin(a1) * 22;
+        const x2 = Math.cos(a2) * 8;
+        const y2 = Math.sin(a2) * 8;
+        if (i === 0) ctx.moveTo(x1, y1);
+        else ctx.lineTo(x1, y1);
+        ctx.lineTo(x2, y2);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (shape === 'cruiser') {
+      // Twin-hulled Catamaran Cruiser
+      ctx.beginPath();
+      ctx.moveTo(22, -8);
+      ctx.lineTo(-14, -14);
+      ctx.lineTo(-8, -4);
+      ctx.lineTo(-8, 4);
+      ctx.lineTo(-14, 14);
+      ctx.lineTo(22, 8);
+      ctx.lineTo(10, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (shape === 'ring') {
+      // Quantum Gyroscope Ring with central spar
+      ctx.beginPath();
+      ctx.arc(0, 0, 16, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(24, 0);
+      ctx.lineTo(-18, -10);
+      ctx.lineTo(-12, 0);
+      ctx.lineTo(-18, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (shape === 'citadel') {
+      // Hexagonal Armored Fortress
+      ctx.beginPath();
+      ctx.moveTo(22, 0);
+      ctx.lineTo(12, -18);
+      ctx.lineTo(-14, -20);
+      ctx.lineTo(-20, 0);
+      ctx.lineTo(-14, 20);
+      ctx.lineTo(12, 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Armor bastion bolts
+      ctx.fillStyle = '#ff0055';
+      ctx.fillRect(-6, -14, 4, 4);
+      ctx.fillRect(-6, 10, 4, 4);
+      ctx.fillRect(8, -8, 4, 4);
+      ctx.fillRect(8, 4, 4, 4);
+    } else if (shape === 'valkyrie') {
+      // Swept Back Valkyrie Fighter
+      ctx.beginPath();
+      ctx.moveTo(26, 0);
+      ctx.lineTo(10, -12);
+      ctx.lineTo(-16, -24);
+      ctx.lineTo(-6, -6);
+      ctx.lineTo(-18, 0);
+      ctx.lineTo(-6, 6);
+      ctx.lineTo(-16, 24);
+      ctx.lineTo(10, 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (shape === 'reaper') {
+      // Scythe Crescent Blade
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, -Math.PI / 2, Math.PI / 2, false);
+      ctx.lineTo(4, 8);
+      ctx.lineTo(18, 0);
+      ctx.lineTo(4, -8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (shape === 'god') {
+      // Crown Halo Architect
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, 0, Math.PI * 2);
+      ctx.stroke();
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4;
+        ctx.moveTo(Math.cos(a) * 18, Math.sin(a) * 18);
+        ctx.lineTo(Math.cos(a) * 26, Math.sin(a) * 26);
+      }
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(22, 0);
+      ctx.lineTo(-14, -12);
+      ctx.lineTo(-8, 0);
+      ctx.lineTo(-14, 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
     } else if (shape === 'phantom') {
       ctx.beginPath();
       ctx.moveTo(24, 0);

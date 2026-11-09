@@ -44,8 +44,15 @@ This project is configured with [`vercel.json`](file:///d:/Omar/My Games With An
 
 ---
 
-### 🚀 Character Roster & Progression System
-Select your chassis before deploying into the simulation. Defeating **Cyber-Titans (Bosses)** permanently saves your progress and unlocks advanced combat prototypes!
+### 🚀 Character Roster, Visual Shapes & Explicit Trade-offs
+Each ship now features a custom rendered vector frame in combat and clearly listed in-menu **PROS (Advantages)** and **CONS (Disadvantages)**:
+### 👾 Escalating Boss Threat Tiers
+Every 5th wave challenges you with an increasingly formidable Cyber-Titan:
+1. **Wave 5: TITAN-ARES: THE SIEGE CORE** (1,400 HP): Radial ring bursts and targeted forward shotgun volleys.
+2. **Wave 10: VOID-CHIMERA: RIFT WEAVER** (2,700 HP): 8-directional cross laser grids and twin spiral overdrive.
+3. **Wave 15: NANO-BEHEMOTH: PLAGUE ENGINE** (4,000 HP): High-velocity 3-stream spiral barrages and Pulsar escort reinforcements.
+4. **Wave 20: SOLAR-DEVASTATOR: HELLFIRE ARCHON** (5,300 HP): Nova cluster explosions, 4-stream spiral overdrive, and relentless attack frequency.
+5. **Wave 25+: CYBER-VALKYRIE: APEX JUDGMENT** (6,600+ HP): 8 kinetic satellites, 4-way rotating spirals, and massive bullet hell curtains.
 
 ### 🚀 Core Mechanics & Features
 1. **Dynamic Web Audio Synthesizer**: Fully algorithmic retro synthwave basslines, arpeggios, laser zaps, heal chimes, and impact reverberations created dynamically via Web Audio API oscillators (no external MP3/WAV assets needed!).

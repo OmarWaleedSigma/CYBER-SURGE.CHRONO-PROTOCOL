@@ -282,13 +282,15 @@ canvas {
   background: rgba(14, 20, 42, 0.85);
   border: 2px solid rgba(0, 240, 255, 0.25);
   border-radius: 12px;
-  padding: 18px 16px;
-  width: 190px;
+  padding: 16px 14px;
+  width: 230px;
   cursor: pointer;
-  text-align: center;
+  text-align: left;
   transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 .char-card:hover:not(.locked) {
   border-color: #00f0ff;
@@ -299,7 +301,7 @@ canvas {
   border-color: #ff007f;
   background: rgba(28, 20, 52, 0.95);
   box-shadow: 0 0 30px rgba(255, 0, 127, 0.6);
-  transform: translateY(-6px) scale(1.03);
+  transform: translateY(-6px) scale(1.02);
 }
 .char-card.locked {
   opacity: 0.5;
@@ -308,8 +310,9 @@ canvas {
   filter: grayscale(0.8);
 }
 .char-icon {
-  font-size: 38px;
-  margin-bottom: 8px;
+  font-size: 36px;
+  margin-bottom: 6px;
+  text-align: center;
   filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.5));
 }
 .char-name {
@@ -317,8 +320,9 @@ canvas {
   font-size: 14px;
   color: #00f0ff;
   font-weight: 700;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   letter-spacing: 1px;
+  text-align: center;
 }
 .char-card.selected .char-name {
   color: #ff007f;
@@ -328,16 +332,48 @@ canvas {
   color: #cbd5e1;
   line-height: 1.35;
   margin-bottom: 8px;
-  min-height: 44px;
+  min-height: 38px;
+}
+.char-pros-cons {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.char-advantage {
+  color: #86efac;
+}
+.pro-label {
+  font-weight: 900;
+  color: #22c55e;
+  font-family: 'Orbitron', monospace;
+  margin-right: 3px;
+}
+.char-disadvantage {
+  color: #fca5a5;
+}
+.con-label {
+  font-weight: 900;
+  color: #ef4444;
+  font-family: 'Orbitron', monospace;
+  margin-right: 3px;
 }
 .char-perk {
   font-size: 10px;
-  padding: 3px 6px;
+  padding: 4px 6px;
   border-radius: 3px;
   background: rgba(0, 240, 255, 0.15);
   color: #00ffaa;
   font-weight: bold;
   border: 1px solid rgba(0, 255, 170, 0.3);
+  text-align: center;
+  margin-top: auto;
 }
 .lock-overlay {
   position: absolute;

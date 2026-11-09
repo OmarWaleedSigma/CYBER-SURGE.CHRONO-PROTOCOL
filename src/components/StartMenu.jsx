@@ -46,6 +46,17 @@ export default function StartMenu({ characters, bossesDefeated, selectedCharId, 
               <div className="char-icon">{char.icon}</div>
               <div className="char-name">{char.name}</div>
               <div className="char-desc">{char.desc}</div>
+
+              {/* Explicit Pros and Cons Display */}
+              <div className="char-pros-cons">
+                <div className="char-advantage">
+                  <span className="pro-label">PRO:</span> {char.pros}
+                </div>
+                <div className="char-disadvantage">
+                  <span className="con-label">CON:</span> {char.cons}
+                </div>
+              </div>
+
               <div className="char-perk">{char.perk}</div>
 
               {isLocked && (
