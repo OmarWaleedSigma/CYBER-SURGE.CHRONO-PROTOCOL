@@ -15,14 +15,14 @@ export default function App() {
 
   const [gameState, setGameState] = useState('TITLE'); // 'TITLE' | 'PLAYING' | 'PAUSED' | 'LEVEL_CLEAR' | 'UPGRADING' | 'GAMEOVER'
   const [bossesDefeated, setBossesDefeated] = useState(() => {
-    return parseInt(localStorage.getItem('cyber_bosses_defeated') || '0', 10);
+    return parseInt(sessionStorage.getItem('cyber_bosses_defeated') || '0', 10);
   });
   const [selectedCharId, setSelectedCharId] = useState(() => {
-    return localStorage.getItem('cyber_selected_char') || 'vanguard';
+    return sessionStorage.getItem('cyber_selected_char') || 'vanguard';
   });
   const [isMuted, setIsMuted] = useState(false);
   const [hasSavedRun, setHasSavedRun] = useState(() => {
-    return !!localStorage.getItem('cyber_saved_campaign');
+    return !!sessionStorage.getItem('cyber_saved_campaign');
   });
 
   // HUD Realtime State
@@ -61,8 +61,8 @@ export default function App() {
       (stats) => {
         setGameOverStats(stats);
         setGameState('GAMEOVER');
-        setBossesDefeated(parseInt(localStorage.getItem('cyber_bosses_defeated') || '0', 10));
-        localStorage.removeItem('cyber_saved_campaign');
+        setBossesDefeated(parseInt(sessionStorage.getItem('cyber_bosses_defeated') || '0', 10));
+        sessionStorage.removeItem('cyber_saved_campaign');
         setHasSavedRun(false);
       },
       () => {
@@ -89,14 +89,14 @@ export default function App() {
 
   const handleSelectChar = (charId) => {
     setSelectedCharId(charId);
-    localStorage.setItem('cyber_selected_char', charId);
+    sessionStorage.setItem('cyber_selected_char', charId);
     sounds.playPowerup();
   };
 
   const handleDeploy = () => {
     sounds.init();
     if (engineRef.current) {
-      localStorage.removeItem('cyber_saved_campaign');
+      sessionStorage.removeItem('cyber_saved_campaign');
       setHasSavedRun(false);
       engineRef.current.start(selectedCharId);
       setGameState('PLAYING');
@@ -105,7 +105,7 @@ export default function App() {
 
   const handleResumeSavedRun = () => {
     sounds.init();
-    const raw = localStorage.getItem('cyber_saved_campaign');
+    const raw = sessionStorage.getItem('cyber_saved_campaign');
     if (raw && engineRef.current) {
       try {
         const parsed = JSON.parse(raw);
@@ -137,7 +137,7 @@ export default function App() {
       setHasSavedRun(true);
     }
     setGameState('TITLE');
-    setBossesDefeated(parseInt(localStorage.getItem('cyber_bosses_defeated') || '0', 10));
+    setBossesDefeated(parseInt(sessionStorage.getItem('cyber_bosses_defeated') || '0', 10));
   };
 
   const handleNextLevel = () => {
@@ -151,7 +151,7 @@ export default function App() {
 
   const handleReboot = () => {
     if (engineRef.current) {
-      localStorage.removeItem('cyber_saved_campaign');
+      sessionStorage.removeItem('cyber_saved_campaign');
       setHasSavedRun(false);
       engineRef.current.start(selectedCharId);
       setGameState('PLAYING');
@@ -160,7 +160,7 @@ export default function App() {
 
   const handleChangeChassis = () => {
     setGameState('TITLE');
-    setBossesDefeated(parseInt(localStorage.getItem('cyber_bosses_defeated') || '0', 10));
+    setBossesDefeated(parseInt(sessionStorage.getItem('cyber_bosses_defeated') || '0', 10));
   };
 
   const toggleSound = () => {

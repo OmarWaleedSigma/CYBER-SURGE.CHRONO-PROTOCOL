@@ -1198,7 +1198,7 @@ export class GameEngine {
       expToNext: this.expToNext,
       upgrades: { ...this.upgrades }
     };
-    localStorage.setItem('cyber_saved_campaign', JSON.stringify(saveData));
+    sessionStorage.setItem('cyber_saved_campaign', JSON.stringify(saveData));
     return saveData;
   }
 
@@ -1631,9 +1631,9 @@ export class GameEngine {
 
     if (enemy.isBoss) {
       this.bossActive = false;
-      const prevBosses = parseInt(localStorage.getItem('cyber_bosses_defeated') || '0', 10);
+      const prevBosses = parseInt(sessionStorage.getItem('cyber_bosses_defeated') || '0', 10);
       const newBosses = prevBosses + 1;
-      localStorage.setItem('cyber_bosses_defeated', newBosses.toString());
+      sessionStorage.setItem('cyber_bosses_defeated', newBosses.toString());
 
       this.floatingTexts.push(new FloatingText('CYBER-TITAN PURGED', this.canvas.width / 2 - 130, this.canvas.height / 2, '#ffe600', 32));
 
