@@ -334,35 +334,45 @@ canvas {
   margin-bottom: 8px;
   min-height: 38px;
 }
-.char-pros-cons {
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Legacy wrapper kept for compatibility */
+.char-pros-cons { display: none; }
+.char-advantage { display: none; }
+.char-disadvantage { display: none; }
+
+/* PRO box — green */
+.char-pros-box {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.35);
   border-radius: 6px;
-  padding: 6px 8px;
-  margin-bottom: 8px;
+  padding: 5px 9px;
+  margin-bottom: 5px;
   font-size: 10.5px;
   line-height: 1.35;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.char-advantage {
   color: #86efac;
 }
 .pro-label {
   font-weight: 900;
   color: #22c55e;
   font-family: 'Orbitron', monospace;
-  margin-right: 3px;
+  margin-right: 4px;
 }
-.char-disadvantage {
+
+/* CON box — red */
+.char-cons-box {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 6px;
+  padding: 5px 9px;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  line-height: 1.35;
   color: #fca5a5;
 }
 .con-label {
   font-weight: 900;
   color: #ef4444;
   font-family: 'Orbitron', monospace;
-  margin-right: 3px;
+  margin-right: 4px;
 }
 .char-perk {
   font-size: 10px;
