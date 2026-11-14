@@ -169,6 +169,7 @@ export default function App() {
 
   // Admin Account Handler
   const handleAdminLogin = (key) => {
+    // Secret admin keys
     const validKeys = ['ADMIN2088', 'ADMIN', 'CYBERROOT', 'OMAR'];
     if (validKeys.includes(key.toUpperCase())) {
       setIsAdmin(true);
@@ -183,13 +184,37 @@ export default function App() {
   };
 
   const handleAdminLogout = () => {
+    // Reset all admin state
     setIsAdmin(false);
     sessionStorage.removeItem('cyber_admin_mode');
+
+    // Wipe any cheat progression or unlocked ships added during admin session
+    sessionStorage.removeItem('cyber_unlocked_ships');
+    setUnlockedShips([]);
+
+    // Reset currency to standard 0
+    sessionStorage.setItem('cyber_coins', '0');
+    sessionStorage.setItem('cyber_gems', '0');
+    setCoins(0);
+    setGems(0);
+
+    // Reset bosses to standard 0
+    sessionStorage.setItem('cyber_bosses_defeated', '0');
+    setBossesDefeated(0);
+
+    // Reset chosen ship to default vanguard
+    setSelectedCharId('vanguard');
+    sessionStorage.setItem('cyber_selected_char', 'vanguard');
+
     if (engineRef.current) {
       engineRef.current.isAdmin = false;
       engineRef.current.godMode = false;
+      engineRef.current.coins = 0;
+      engineRef.current.gems = 0;
     }
     setGodModeActive(false);
+    setIsAdminModalOpen(false);
+    sounds.playHit();
   };
 
   const handleAdminAddCoins = (amount) => {

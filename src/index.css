@@ -391,8 +391,8 @@ canvas {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(4, 6, 16, 0.7);
-  backdrop-filter: blur(2px);
+  background: rgba(4, 6, 16, 0.88);
+  backdrop-filter: blur(4px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -400,11 +400,101 @@ canvas {
   color: #ff0055;
   font-family: 'Orbitron', monospace;
   font-size: 11px;
-  padding: 8px;
+  padding: 10px;
+  box-sizing: border-box;
+  text-align: center;
 }
 .lock-icon {
   font-size: 26px;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 85, 0.7));
+}
+.lock-status-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ff0055;
+  margin-bottom: 6px;
+}
+.lock-requirement-box {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 0, 85, 0.3);
+  border-radius: 6px;
+  padding: 5px 8px;
+  width: 90%;
+  margin-bottom: 6px;
+}
+.lock-req-label {
+  font-size: 8.5px;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+.lock-req-value {
+  color: #ffe600;
+  font-size: 10.5px;
+  font-weight: bold;
+  margin-top: 1px;
+}
+.lock-req-progress {
+  font-size: 8.5px;
+  color: #a0aec0;
+  margin-top: 1px;
+}
+
+.lock-divider {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #64748b;
+  margin: 4px 0 6px 0;
+  position: relative;
+  width: 85%;
+}
+.lock-divider::before, .lock-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 20%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.lock-divider::before { left: 0; }
+.lock-divider::after { right: 0; }
+
+/* Dedicated Cost Box Display */
+.cost-tag-box {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 92%;
+  margin-bottom: 8px;
+  background: rgba(10, 16, 36, 0.9);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+  border-radius: 6px;
+  padding: 6px 4px;
+}
+.cost-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.cost-tag-icon {
+  font-size: 13px;
+}
+.coin-tag .cost-tag-amount {
+  color: #ffe600;
+  text-shadow: 0 0 6px rgba(255, 230, 0, 0.5);
+}
+.gem-tag .cost-tag-amount {
+  color: #00f0ff;
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.5);
+}
+.cost-tag-name {
+  font-size: 8px;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
 }
 
 #upgrade-container {

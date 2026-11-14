@@ -57,14 +57,11 @@ export default function AdminModal({
               <input
                 type="password"
                 className="admin-input"
-                placeholder="Enter ADMIN_KEY..."
+                placeholder="Enter confidential ADMIN_KEY..."
                 value={inputKey}
                 onChange={(e) => setInputKey(e.target.value)}
                 autoFocus
               />
-              <div style={{ fontSize: 11, color: '#64748b', marginTop: 4 }}>
-                Default security clearance: <code style={{ color: '#00ffaa' }}>ADMIN2088</code>
-              </div>
             </div>
 
             {errorMsg && <div className="admin-msg error">{errorMsg}</div>}

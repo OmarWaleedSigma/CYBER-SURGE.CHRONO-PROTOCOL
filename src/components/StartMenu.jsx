@@ -101,7 +101,7 @@ export default function StartMenu({
         {characters.map((char) => {
           const isUnlockedByTitans = bossesDefeated >= char.bossesRequired;
           const isPurchased = unlockedShips.includes(char.id);
-          const isUnlocked = isUnlockedByTitans || isPurchased || isAdmin;
+          const isUnlocked = isUnlockedByTitans || isPurchased;
           const isSelected = selectedCharId === char.id && isUnlocked;
 
           const canAfford = coins >= (char.costCoins || 0) && gems >= (char.costGems || 0);
@@ -135,23 +135,40 @@ export default function StartMenu({
               {!isUnlocked && (
                 <div className="lock-overlay">
                   <div className="lock-icon">🔒</div>
-                  <div style={{ fontSize: 10, letterSpacing: 1, color: '#a0aec0' }}>UNLOCK WITH:</div>
-                  <div style={{ color: '#ffe600', fontWeight: 'bold', fontSize: 11, marginTop: 2, marginBottom: 4 }}>
-                    {char.bossesRequired} TITANS (YOU: {bossesDefeated})
+                  <div className="lock-status-title">LOCKED CHASSIS</div>
+
+                  <div className="lock-requirement-box">
+                    <div className="lock-req-label">CAREER REQUIREMENT</div>
+                    <div className="lock-req-value">
+                      🏆 {char.bossesRequired} TITANS PURGED
+                    </div>
+                    <div className="lock-req-progress">
+                      (YOUR RECORD: {bossesDefeated}/{char.bossesRequired})
+                    </div>
                   </div>
 
-                  <div style={{ fontSize: 9, color: '#94a3b8', margin: '2px 0' }}>— OR BUY INSTANTLY —</div>
+                  <div className="lock-divider">
+                    <span>OR BUY INSTANTLY</span>
+                  </div>
 
-                  <div className="buy-price-row">
-                    <span>🪙 {char.costCoins}</span>
-                    <span>💎 {char.costGems}</span>
+                  <div className="cost-tag-box">
+                    <div className="cost-tag coin-tag">
+                      <span className="cost-tag-icon">🪙</span>
+                      <span className="cost-tag-amount">{char.costCoins}</span>
+                      <span className="cost-tag-name">COINS</span>
+                    </div>
+                    <div className="cost-tag gem-tag">
+                      <span className="cost-tag-icon">💎</span>
+                      <span className="cost-tag-amount">{char.costGems}</span>
+                      <span className="cost-tag-name">GEMS</span>
+                    </div>
                   </div>
 
                   <button
                     className={`btn-buy-ship ${canAfford ? 'can-buy' : 'cant-buy'}`}
                     onPointerDown={(e) => handleBuy(e, char)}
                   >
-                    {canAfford ? 'BUY CHASSIS' : 'INSUFFICIENT FUNDS'}
+                    {canAfford ? 'PURCHASE CHASSIS' : 'INSUFFICIENT FUNDS'}
                   </button>
                 </div>
               )}
