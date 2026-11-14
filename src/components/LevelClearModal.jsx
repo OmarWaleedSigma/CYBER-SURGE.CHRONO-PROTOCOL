@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function LevelClearModal({ waveCompleted, score, onNextLevel, onSaveAndExit }) {
+export default function LevelClearModal({ waveCompleted, score, onNextLevel, onSaveAndExit, coins, gems }) {
   const isBossAhead = (waveCompleted + 1) % 5 === 0;
 
   return (
@@ -8,8 +8,14 @@ export default function LevelClearModal({ waveCompleted, score, onNextLevel, onS
       <div className="screen-title" style={{ fontSize: 42, color: '#00ffaa', marginBottom: 6 }}>
         SECTOR SECURED
       </div>
-      <div className="screen-subtitle" style={{ marginBottom: 20 }}>
+      <div className="screen-subtitle" style={{ marginBottom: 12 }}>
         WAVE {waveCompleted} CLEARED • CURRENT SCORE: <strong style={{ color: '#00f0ff' }}>{score}</strong>
+      </div>
+
+      <div className="modal-currency-pill" style={{ marginBottom: 20 }}>
+        <span>🪙 VAULT COINS: <strong style={{ color: '#ffe600' }}>{coins}</strong></span>
+        <span style={{ margin: '0 12px' }}>•</span>
+        <span>💎 VAULT GEMS: <strong style={{ color: '#00f0ff' }}>{gems}</strong></span>
       </div>
 
       {isBossAhead && (

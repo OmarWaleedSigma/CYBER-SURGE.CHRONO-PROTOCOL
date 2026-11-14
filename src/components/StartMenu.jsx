@@ -1,17 +1,84 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-export default function StartMenu({ characters, bossesDefeated, selectedCharId, onSelectChar, onDeploy, hasSavedRun, onResumeSavedRun }) {
+export default function StartMenu({
+  characters,
+  bossesDefeated,
+  selectedCharId,
+  onSelectChar,
+  onDeploy,
+  hasSavedRun,
+  onResumeSavedRun,
+  coins,
+  gems,
+  unlockedShips,
+  onBuyShip,
+  isAdmin,
+  onOpenAdminPrompt,
+  onOpenAdminPanel
+}) {
+  const [purchaseMsg, setPurchaseMsg] = useState(null);
+
+  const handleBuy = (e, char) => {
+    e.stopPropagation();
+    const result = onBuyShip(char);
+    if (!result.success) {
+      setPurchaseMsg({ error: true, text: result.msg });
+    } else {
+      setPurchaseMsg({ error: false, text: result.msg });
+    }
+    setTimeout(() => setPurchaseMsg(null), 3500);
+  };
+
   return (
     <div className="screen-overlay">
       <div className="screen-title" style={{ marginBottom: 4 }}>CYBER-SURGE</div>
-      <div style={{ fontFamily: 'Orbitron', fontSize: 18, color: '#00f0ff', letterSpacing: 5, marginBottom: 10 }}>
+      <div style={{ fontFamily: 'Orbitron', fontSize: 18, color: '#00f0ff', letterSpacing: 5, marginBottom: 8 }}>
         CHRONO PROTOCOL 2088
       </div>
-      <div className="screen-subtitle" style={{ marginBottom: 16, fontSize: 14 }}>
-        Select your combat chassis ({characters.length} Prototypes available). Defeat escalating Cyber-Titans to unlock legendary platforms!
+
+      {/* Currency & Career Status Bar */}
+      <div className="menu-status-bar">
+        <div className="currency-pill coins-pill">
+          <span className="currency-icon">🪙</span>
+          <span className="currency-val">{coins}</span>
+          <span className="currency-label">COINS</span>
+        </div>
+        <div className="currency-pill gems-pill">
+          <span className="currency-icon">💎</span>
+          <span className="currency-val">{gems}</span>
+          <span className="currency-label">GEMS</span>
+        </div>
+        <div className="currency-pill titans-pill">
+          <span className="currency-icon">🏆</span>
+          <span className="currency-val">{bossesDefeated}</span>
+          <span className="currency-label">TITANS PURGED</span>
+        </div>
+
+        {isAdmin ? (
+          <button className="admin-status-badge" onClick={onOpenAdminPanel} title="Open Admin Control Panel">
+            ⚡ ADMIN ACCESS ACTIVE
+          </button>
+        ) : (
+          <button className="admin-login-link" onClick={onOpenAdminPrompt}>
+            🔒 ADMIN LOGIN
+          </button>
+        )}
       </div>
 
-      <div style={{ display: 'flex', gap: 14, marginBottom: 18 }}>
+      <div className="screen-subtitle" style={{ marginBottom: 14, fontSize: 13 }}>
+        Select your combat chassis ({characters.length} Prototypes). Unlock via Titan kills OR buy with Coins & Gems!
+      </div>
+
+      {purchaseMsg && (
+        <div
+          className={`purchase-banner ${purchaseMsg.error ? 'purchase-err' : 'purchase-ok'}`}
+        >
+          {purchaseMsg.text}
+        </div>
+      )}
+
+      {/* Deploy / Resume action buttons */}
+      <div style={{ display: 'flex', gap: 14, marginBottom: 14 }}>
         {hasSavedRun && (
           <button
             className="btn-cyber"
@@ -29,18 +96,23 @@ export default function StartMenu({ characters, bossesDefeated, selectedCharId, 
         </button>
       </div>
 
-      <div id="roster-container" style={{ maxHeight: '48vh', overflowY: 'auto', padding: '10px' }}>
+      {/* Roster Container */}
+      <div id="roster-container" style={{ maxHeight: '46vh', overflowY: 'auto', padding: '10px' }}>
         {characters.map((char) => {
-          const isLocked = bossesDefeated < char.bossesRequired;
-          const isSelected = selectedCharId === char.id && !isLocked;
+          const isUnlockedByTitans = bossesDefeated >= char.bossesRequired;
+          const isPurchased = unlockedShips.includes(char.id);
+          const isUnlocked = isUnlockedByTitans || isPurchased || isAdmin;
+          const isSelected = selectedCharId === char.id && isUnlocked;
+
+          const canAfford = coins >= (char.costCoins || 0) && gems >= (char.costGems || 0);
 
           return (
             <div
               key={char.id}
-              className={`char-card ${isSelected ? 'selected' : ''} ${isLocked ? 'locked' : ''}`}
+              className={`char-card ${isSelected ? 'selected' : ''} ${!isUnlocked ? 'locked' : ''}`}
               onPointerDown={(e) => {
                 e.stopPropagation();
-                if (!isLocked) onSelectChar(char.id);
+                if (isUnlocked) onSelectChar(char.id);
               }}
             >
               <div className="char-icon">{char.icon}</div>
@@ -59,16 +131,28 @@ export default function StartMenu({ characters, bossesDefeated, selectedCharId, 
 
               <div className="char-perk">{char.perk}</div>
 
-              {isLocked && (
+              {/* Locked Overlay with Titan Requirement + Buy Option */}
+              {!isUnlocked && (
                 <div className="lock-overlay">
                   <div className="lock-icon">🔒</div>
-                  <div>UNLOCKS AT</div>
-                  <div style={{ color: '#ffe600', fontWeight: 'bold', marginTop: 2 }}>
-                    {char.bossesRequired} TITAN DEFEATS
+                  <div style={{ fontSize: 10, letterSpacing: 1, color: '#a0aec0' }}>UNLOCK WITH:</div>
+                  <div style={{ color: '#ffe600', fontWeight: 'bold', fontSize: 11, marginTop: 2, marginBottom: 4 }}>
+                    {char.bossesRequired} TITANS (YOU: {bossesDefeated})
                   </div>
-                  <div style={{ fontSize: 9, color: '#a0aec0', marginTop: 4 }}>
-                    CURRENT: {bossesDefeated}
+
+                  <div style={{ fontSize: 9, color: '#94a3b8', margin: '2px 0' }}>— OR BUY INSTANTLY —</div>
+
+                  <div className="buy-price-row">
+                    <span>🪙 {char.costCoins}</span>
+                    <span>💎 {char.costGems}</span>
                   </div>
+
+                  <button
+                    className={`btn-buy-ship ${canAfford ? 'can-buy' : 'cant-buy'}`}
+                    onPointerDown={(e) => handleBuy(e, char)}
+                  >
+                    {canAfford ? 'BUY CHASSIS' : 'INSUFFICIENT FUNDS'}
+                  </button>
                 </div>
               )}
             </div>
@@ -76,8 +160,8 @@ export default function StartMenu({ characters, bossesDefeated, selectedCharId, 
         })}
       </div>
 
-      <div style={{ marginTop: 12, fontSize: 12, color: '#94a3b8', letterSpacing: 1 }}>
-        TITANS PURGED IN CAREER: <span style={{ color: '#00ffaa', fontWeight: 'bold' }}>{bossesDefeated}</span> • PRESS <span className="key-badge">ESC</span> IN-GAME TO PAUSE
+      <div style={{ marginTop: 10, fontSize: 12, color: '#94a3b8', letterSpacing: 1 }}>
+        ESC: PAUSE COMBAT • SPACE: BULLET TIME • WASD: THRUSTERS • MOUSE: FIRE
       </div>
     </div>
   );

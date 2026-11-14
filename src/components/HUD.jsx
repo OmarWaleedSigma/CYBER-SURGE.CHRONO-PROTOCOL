@@ -1,6 +1,24 @@
 import React from 'react';
 
-export default function HUD({ hp, maxHp, energy, maxEnergy, score, wave, combo, comboMult, level, exp, expToNext, isChronoWarping }) {
+export default function HUD({
+  hp,
+  maxHp,
+  energy,
+  maxEnergy,
+  score,
+  wave,
+  combo,
+  comboMult,
+  level,
+  exp,
+  expToNext,
+  isChronoWarping,
+  coins,
+  gems,
+  godMode,
+  isAdmin,
+  onOpenAdminPanel
+}) {
   const hpPct = Math.max(0, Math.min(100, (hp / maxHp) * 100));
   const energyPct = Math.max(0, Math.min(100, (energy / maxEnergy) * 100));
 
@@ -25,7 +43,7 @@ export default function HUD({ hp, maxHp, energy, maxEnergy, score, wave, combo, 
           </div>
         </div>
 
-        {/* Score & Wave */}
+        {/* Score & Wave & Live Currencies */}
         <div className="hud-panel" style={{ textAlign: 'center' }}>
           <div className="hud-title">SCORE ARCHIVE</div>
           <div className="hud-value">{score.toString().padStart(6, '0')}</div>
@@ -37,9 +55,14 @@ export default function HUD({ hp, maxHp, energy, maxEnergy, score, wave, combo, 
               <span>{5 - (wave % 5)} WAVES TO BOSS</span>
             )}
           </div>
+          {/* Live Coins & Gems Counter in HUD */}
+          <div className="hud-currency-row">
+            <span className="hud-coin">🪙 {coins || 0}</span>
+            <span className="hud-gem">💎 {gems || 0}</span>
+          </div>
         </div>
 
-        {/* Multiplier & Level */}
+        {/* Multiplier & Level & Admin Tag */}
         <div className="hud-panel" style={{ textAlign: 'right' }}>
           <div className="hud-title">NEURAL OVERDRIVE</div>
           <div className="hud-value">
@@ -49,10 +72,23 @@ export default function HUD({ hp, maxHp, energy, maxEnergy, score, wave, combo, 
           <div style={{ fontSize: 12, color: '#00ffaa', marginTop: 4 }}>
             EXP: <span>{exp} / {expToNext}</span> (LVL <span>{level}</span>)
           </div>
+
+          {isAdmin && (
+            <div style={{ marginTop: 6 }}>
+              <button
+                className="hud-admin-pill"
+                onClick={onOpenAdminPanel}
+                title="Open Admin Tactical Console"
+              >
+                ⚡ ADMIN {godMode ? '[GOD ON]' : '[PANEL]'}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
       {isChronoWarping && <div id="status-banner">CHRONO DILATION ACTIVE</div>}
+      {godMode && <div id="godmode-banner">🛡️ GOD MODE ENGAGED (INVULNERABLE)</div>}
 
       <div className="controls-hint">
         <span><span className="key-badge">WASD</span> / <span className="key-badge">ARROWS</span> MOVE</span>

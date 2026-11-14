@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function GameOverModal({ score, wave, timeElapsed, onReboot, onChangeChassis }) {
+export default function GameOverModal({ score, wave, timeElapsed, onReboot, onChangeChassis, coins, gems }) {
   const mins = Math.floor(timeElapsed / 60);
   const secs = Math.floor(timeElapsed % 60).toString().padStart(2, '0');
 
@@ -14,6 +14,13 @@ export default function GameOverModal({ score, wave, timeElapsed, onReboot, onCh
         <strong style={{ color: '#ff007f' }}>{wave}</strong> | Combat Time:{' '}
         <strong>{mins}:{secs}</strong>
       </div>
+
+      <div className="modal-currency-pill" style={{ marginBottom: 20 }}>
+        <span>🪙 SESSION COINS: <strong style={{ color: '#ffe600' }}>{coins}</strong></span>
+        <span style={{ margin: '0 12px' }}>•</span>
+        <span>💎 SESSION GEMS: <strong style={{ color: '#00f0ff' }}>{gems}</strong></span>
+      </div>
+
       <div style={{ display: 'flex', gap: 16 }}>
         <button
           className="btn-cyber"

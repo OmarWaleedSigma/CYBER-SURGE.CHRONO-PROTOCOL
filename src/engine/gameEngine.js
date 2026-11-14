@@ -649,6 +649,105 @@ class MegaRepairCore {
   }
 }
 
+class CyberCoinDrop {
+  constructor(x, y, amount = 1) {
+    this.x = x;
+    this.y = y;
+    this.radius = 8;
+    this.amount = amount;
+    this.life = 22;
+    this.pulse = Math.random() * Math.PI * 2;
+  }
+  update(dt) {
+    this.life -= dt;
+    this.pulse += dt * 6;
+  }
+  isExpired() {
+    return this.life <= 0;
+  }
+  apply(game) {
+    game.addCoins(this.amount);
+    game.floatingTexts.push(new FloatingText(`+${this.amount} COIN${this.amount > 1 ? 'S' : ''}`, this.x - 20, this.y - 25, '#ffe600', 16));
+  }
+  draw(ctx) {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    const scale = 1 + Math.sin(this.pulse) * 0.18;
+    ctx.scale(scale, scale);
+    ctx.fillStyle = '#ffe600';
+    ctx.strokeStyle = '#fff';
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = '#ffe600';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#1a1000';
+    ctx.font = 'bold 9px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('¢', 0, 1);
+    ctx.restore();
+  }
+}
+
+class CyberGemDrop {
+  constructor(x, y, amount = 1) {
+    this.x = x;
+    this.y = y;
+    this.radius = 11;
+    this.amount = amount;
+    this.life = 25;
+    this.rot = Math.random() * Math.PI;
+  }
+  update(dt) {
+    this.life -= dt;
+    this.rot += dt * 4;
+  }
+  isExpired() {
+    return this.life <= 0;
+  }
+  apply(game) {
+    game.addGems(this.amount);
+    game.floatingTexts.push(new FloatingText(`+${this.amount} GEM${this.amount > 1 ? 'S' : ''}!`, this.x - 25, this.y - 30, '#00f0ff', 18));
+  }
+  draw(ctx) {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rot);
+    ctx.fillStyle = 'rgba(0, 240, 255, 0.85)';
+    ctx.strokeStyle = '#ffffff';
+    ctx.shadowBlur = 18;
+    ctx.shadowColor = '#00f0ff';
+    ctx.lineWidth = 2;
+
+    // Diamond shape
+    ctx.beginPath();
+    ctx.moveTo(0, -this.radius);
+    ctx.lineTo(this.radius, 0);
+    ctx.lineTo(0, this.radius);
+    ctx.lineTo(-this.radius, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Inner facets
+    ctx.strokeStyle = '#e0f7fa';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, -this.radius * 0.5);
+    ctx.lineTo(this.radius * 0.5, 0);
+    ctx.lineTo(0, this.radius * 0.5);
+    ctx.lineTo(-this.radius * 0.5, 0);
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.restore();
+  }
+}
+
 class Player {
   constructor(x, y, charData = CHARACTERS[0]) {
     this.x = x;
@@ -730,6 +829,7 @@ class Player {
   }
 
   takeDamage(amount, game) {
+    if (game.godMode) return;
     if (this.invulnerableTimer > 0) return;
     this.hp -= amount;
     this.invulnerableTimer = 0.4;
@@ -1069,6 +1169,12 @@ export class GameEngine {
     this.exp = 0;
     this.expToNext = 80;
 
+    // Currency system
+    this.coins = parseInt(sessionStorage.getItem('cyber_coins') || '0', 10);
+    this.gems = parseInt(sessionStorage.getItem('cyber_gems') || '0', 10);
+    this.isAdmin = sessionStorage.getItem('cyber_admin_mode') === 'true';
+    this.godMode = false;
+
     this.player = null;
     this.bullets = [];
     this.enemyBullets = [];
@@ -1185,6 +1291,60 @@ export class GameEngine {
     this.mouse.isDown = false;
   }
 
+  // Admin In-Game Actions
+  toggleGodMode() {
+    this.godMode = !this.godMode;
+    if (this.player) {
+      const text = this.godMode ? 'GOD MODE: ACTIVE' : 'GOD MODE: DISABLED';
+      const color = this.godMode ? '#00ffaa' : '#ff0055';
+      this.floatingTexts.push(new FloatingText(text, this.player.x - 70, this.player.y - 40, color, 18));
+    }
+    return this.godMode;
+  }
+
+  adminNukeScreen() {
+    let purged = 0;
+    for (let i = this.enemies.length - 1; i >= 0; i--) {
+      const e = this.enemies[i];
+      e.takeDamage(999999);
+      purged++;
+    }
+    this.enemyBullets = [];
+    this.addScreenShake(20);
+    sounds.playExplosion(true);
+    if (this.player) {
+      this.floatingTexts.push(new FloatingText(`ADMIN NUKE: ${purged} DESTROYED`, this.player.x - 120, this.player.y - 50, '#ff007f', 22));
+    }
+  }
+
+  adminAddCoins(amount = 500) {
+    this.addCoins(amount);
+    sounds.playPowerup();
+    if (this.player) {
+      this.floatingTexts.push(new FloatingText(`ADMIN: +${amount} COINS`, this.player.x - 70, this.player.y - 30, '#ffe600', 20));
+    }
+  }
+
+  adminAddGems(amount = 100) {
+    this.addGems(amount);
+    sounds.playPowerup();
+    if (this.player) {
+      this.floatingTexts.push(new FloatingText(`ADMIN: +${amount} GEMS`, this.player.x - 70, this.player.y - 30, '#00f0ff', 20));
+    }
+  }
+
+  adminSkipWave() {
+    for (let i = this.enemies.length - 1; i >= 0; i--) {
+      this.enemies[i].takeDamage(999999);
+    }
+    this.enemiesToSpawn = 0;
+    this.enemyBullets = [];
+    this.state = 'LEVEL_CLEAR';
+    if (this.onLevelClear) {
+      this.onLevelClear(this.wave, this.score);
+    }
+  }
+
   saveCampaignProgress() {
     const saveData = {
       score: this.score,
@@ -1196,7 +1356,9 @@ export class GameEngine {
       level: this.level,
       exp: this.exp,
       expToNext: this.expToNext,
-      upgrades: { ...this.upgrades }
+      upgrades: { ...this.upgrades },
+      coins: this.coins,
+      gems: this.gems
     };
     sessionStorage.setItem('cyber_saved_campaign', JSON.stringify(saveData));
     return saveData;
@@ -1216,6 +1378,15 @@ export class GameEngine {
     this.expToNext = saveData.expToNext || 80;
     this.chronoEnergy = 100;
     this.isChronoWarping = false;
+
+    if (saveData.coins !== undefined) {
+      this.coins = saveData.coins;
+      sessionStorage.setItem('cyber_coins', this.coins.toString());
+    }
+    if (saveData.gems !== undefined) {
+      this.gems = saveData.gems;
+      sessionStorage.setItem('cyber_gems', this.gems.toString());
+    }
 
     this.upgrades = saveData.upgrades ? { ...saveData.upgrades } : { ...this.upgrades };
 
@@ -1301,6 +1472,12 @@ export class GameEngine {
     this.exp = 0;
     this.expToNext = 80;
 
+    // Currency system
+    this.coins = parseInt(sessionStorage.getItem('cyber_coins') || '0', 10);
+    this.gems = parseInt(sessionStorage.getItem('cyber_gems') || '0', 10);
+    this.isAdmin = sessionStorage.getItem('cyber_admin_mode') === 'true';
+    this.godMode = false;
+
     this.chronoEnergy = 100;
     this.isChronoWarping = false;
 
@@ -1356,6 +1533,22 @@ export class GameEngine {
   addScore(points) {
     const gained = Math.round(points * this.comboMultiplier);
     this.score += gained;
+  }
+
+  addCoins(amount) {
+    this.coins += amount;
+    sessionStorage.setItem('cyber_coins', this.coins.toString());
+  }
+
+  addGems(amount) {
+    this.gems += amount;
+    sessionStorage.setItem('cyber_gems', this.gems.toString());
+  }
+
+  syncCurrencies() {
+    this.coins = parseInt(sessionStorage.getItem('cyber_coins') || '0', 10);
+    this.gems = parseInt(sessionStorage.getItem('cyber_gems') || '0', 10);
+    this.isAdmin = sessionStorage.getItem('cyber_admin_mode') === 'true';
   }
 
   addCombo() {
@@ -1458,7 +1651,11 @@ export class GameEngine {
           level: this.level,
           exp: this.exp,
           expToNext: this.expToNext,
-          isChronoWarping: this.isChronoWarping
+          isChronoWarping: this.isChronoWarping,
+          coins: this.coins,
+          gems: this.gems,
+          godMode: this.godMode,
+          isAdmin: this.isAdmin
         });
       }
     }
@@ -1629,6 +1826,19 @@ export class GameEngine {
       this.powerups.push(new NaniteRepair(enemy.x, enemy.y, healAmount));
     }
 
+    // Normal enemies have a chance to drop coins/gems
+    if (!enemy.isBoss) {
+      // 35% chance to drop 1-2 coins
+      if (Math.random() < 0.35) {
+        const coinAmount = Math.random() < 0.25 ? 2 : 1;
+        this.powerups.push(new CyberCoinDrop(enemy.x + (Math.random() * 20 - 10), enemy.y + (Math.random() * 20 - 10), coinAmount));
+      }
+      // 8% chance to drop 1 gem
+      if (Math.random() < 0.08) {
+        this.powerups.push(new CyberGemDrop(enemy.x, enemy.y, 1));
+      }
+    }
+
     if (enemy.isBoss) {
       this.bossActive = false;
       const prevBosses = parseInt(sessionStorage.getItem('cyber_bosses_defeated') || '0', 10);
@@ -1636,6 +1846,19 @@ export class GameEngine {
       sessionStorage.setItem('cyber_bosses_defeated', newBosses.toString());
 
       this.floatingTexts.push(new FloatingText('CYBER-TITAN PURGED', this.canvas.width / 2 - 130, this.canvas.height / 2, '#ffe600', 32));
+
+      // Each titan defeat awards +10 coins and +3 gems
+      this.addCoins(10);
+      this.addGems(3);
+      this.floatingTexts.push(new FloatingText('+10 COINS  +3 GEMS!', this.canvas.width / 2 - 120, this.canvas.height / 2 - 40, '#ffe600', 22));
+
+      // Also spawn physical coin & gem drops around the boss wreck
+      for (let c = 0; c < 5; c++) {
+        const angle = (c / 5) * Math.PI * 2;
+        this.powerups.push(new CyberCoinDrop(enemy.x + Math.cos(angle) * 35, enemy.y + Math.sin(angle) * 35, 1));
+      }
+      this.powerups.push(new CyberGemDrop(enemy.x + 30, enemy.y, 1));
+      this.powerups.push(new CyberGemDrop(enemy.x - 30, enemy.y, 1));
 
       const justUnlocked = CHARACTERS.find((c) => c.bossesRequired === newBosses);
       if (justUnlocked) {

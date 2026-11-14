@@ -457,3 +457,400 @@ canvas {
   font-weight: bold;
   margin-top: 12px;
 }
+
+/* ==========================================================================
+   CURRENCY SYSTEM & STORE STYLES
+   ========================================================================== */
+.menu-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.currency-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(8, 14, 32, 0.85);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.coins-pill {
+  border-color: rgba(255, 230, 0, 0.5);
+  color: #ffe600;
+}
+.coins-pill .currency-val {
+  color: #fff;
+}
+.gems-pill {
+  border-color: rgba(0, 240, 255, 0.5);
+  color: #00f0ff;
+}
+.gems-pill .currency-val {
+  color: #fff;
+}
+.titans-pill {
+  border-color: rgba(0, 255, 170, 0.4);
+  color: #00ffaa;
+}
+.currency-label {
+  font-size: 9px;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+
+.admin-status-badge {
+  background: linear-gradient(90deg, rgba(0, 255, 170, 0.2), rgba(0, 240, 255, 0.2));
+  border: 1px solid #00ffaa;
+  color: #00ffaa;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0, 255, 170, 0.4);
+  transition: all 0.2s ease;
+}
+.admin-status-badge:hover {
+  background: rgba(0, 255, 170, 0.35);
+  transform: scale(1.05);
+}
+
+.admin-login-link {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #94a3b8;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.admin-login-link:hover {
+  color: #00f0ff;
+  border-color: #00f0ff;
+  background: rgba(0, 240, 255, 0.1);
+}
+
+.purchase-banner {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  animation: fadeIn 0.2s ease;
+}
+.purchase-ok {
+  background: rgba(0, 255, 170, 0.2);
+  border: 1px solid #00ffaa;
+  color: #00ffaa;
+}
+.purchase-err {
+  background: rgba(255, 0, 85, 0.2);
+  border: 1px solid #ff0055;
+  color: #ff3377;
+}
+
+.buy-price-row {
+  display: flex;
+  gap: 12px;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.btn-buy-ship {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-buy-ship.can-buy {
+  background: linear-gradient(90deg, #ffe600, #ff7700);
+  border: 1px solid #ffe600;
+  color: #000;
+  box-shadow: 0 0 15px rgba(255, 230, 0, 0.5);
+}
+.btn-buy-ship.can-buy:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 22px rgba(255, 230, 0, 0.8);
+}
+.btn-buy-ship.cant-buy {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+/* In-Game HUD Currencies */
+.hud-currency-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  font-weight: bold;
+}
+.hud-coin {
+  color: #ffe600;
+  text-shadow: 0 0 8px rgba(255, 230, 0, 0.6);
+}
+.hud-gem {
+  color: #00f0ff;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+.hud-admin-pill {
+  background: rgba(0, 255, 170, 0.15);
+  border: 1px solid #00ffaa;
+  color: #00ffaa;
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.hud-admin-pill:hover {
+  background: #00ffaa;
+  color: #000;
+}
+
+#godmode-banner {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 255, 170, 0.25);
+  border: 1px solid #00ffaa;
+  color: #00ffaa;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 6px 18px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0, 255, 170, 0.4);
+  pointer-events: none;
+}
+
+.modal-currency-pill {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  color: #cbd5e1;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 6px 16px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   ADMIN CONSOLE MODAL
+   ========================================================================== */
+.admin-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(2, 4, 12, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-modal {
+  background: linear-gradient(135deg, rgba(10, 16, 38, 0.98), rgba(20, 24, 52, 0.98));
+  border: 2px solid #00ffaa;
+  box-shadow: 0 0 45px rgba(0, 255, 170, 0.35);
+  border-radius: 14px;
+  width: 90%;
+  max-width: 580px;
+  padding: 24px;
+  animation: fadeIn 0.25s ease;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 255, 170, 0.3);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 16px;
+  color: #00ffaa;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(0, 255, 170, 0.6);
+}
+
+.admin-close-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.admin-close-btn:hover {
+  color: #ff0055;
+}
+
+.admin-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #00ffaa;
+  font-family: 'Orbitron', monospace;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+.admin-input:focus {
+  border-color: #00ffaa;
+  box-shadow: 0 0 15px rgba(0, 255, 170, 0.4);
+}
+
+.admin-msg {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  margin-top: 10px;
+}
+.admin-msg.error {
+  background: rgba(255, 0, 85, 0.2);
+  border: 1px solid #ff0055;
+  color: #ff3377;
+}
+.admin-msg.success {
+  background: rgba(0, 255, 170, 0.2);
+  border: 1px solid #00ffaa;
+  color: #00ffaa;
+}
+
+.admin-status-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+  border-left: 3px solid #00ffaa;
+  margin-bottom: 14px;
+}
+
+.admin-logout-btn {
+  background: rgba(255, 0, 85, 0.15);
+  border: 1px solid #ff0055;
+  color: #ff3377;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.admin-logout-btn:hover {
+  background: #ff0055;
+  color: #fff;
+}
+
+.admin-section {
+  margin-bottom: 14px;
+}
+.admin-section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 10.5px;
+  color: #00f0ff;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.admin-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.admin-tool-btn {
+  background: rgba(14, 22, 48, 0.9);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: #e2e8f0;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+.admin-tool-btn:hover {
+  border-color: #00ffaa;
+  color: #00ffaa;
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(0, 255, 170, 0.3);
+}
+.admin-tool-btn.highlight {
+  border-color: #ffe600;
+  color: #ffe600;
+  background: rgba(40, 36, 10, 0.6);
+}
+.admin-tool-btn.highlight:hover {
+  box-shadow: 0 0 15px rgba(255, 230, 0, 0.4);
+}
+.admin-tool-btn.active-god {
+  border-color: #00ffaa;
+  background: rgba(0, 255, 170, 0.25);
+  color: #00ffaa;
+}
+.admin-tool-btn.danger {
+  border-color: #ff007f;
+  color: #ff007f;
+}
+.admin-tool-btn.danger:hover {
+  background: rgba(255, 0, 127, 0.2);
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+}
+
+.admin-btn-action {
+  flex: 1;
+  background: linear-gradient(90deg, #00ffaa, #00f0ff);
+  color: #000;
+  font-weight: 800;
+}
+.admin-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #cbd5e1;
+}
