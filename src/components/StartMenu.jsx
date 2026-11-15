@@ -14,7 +14,8 @@ export default function StartMenu({
   onBuyShip,
   isAdmin,
   currentUser,
-  onSwitchUser
+  onSwitchUser,
+  onOpenAdminSuite
 }) {
   const [purchaseMsg, setPurchaseMsg] = useState(null);
 
@@ -58,6 +59,17 @@ export default function StartMenu({
           <span className="currency-val">{bossesDefeated}</span>
           <span className="currency-label">TITANS PURGED</span>
         </div>
+
+        {/* The dedicated button pill that used to be "Admin Login", now exclusively "Admin Command Suite" for admin accounts */}
+        {isAdmin && (
+          <button
+            className="admin-suite-pill"
+            onClick={onOpenAdminSuite}
+            title="Open Administrative Command Suite"
+          >
+            ⚡ ADMIN COMMAND SUITE
+          </button>
+        )}
 
         <button className="user-switch-btn" onClick={onSwitchUser} title="Switch Account / Terminal Logout">
           ⇄ SWITCH USER

@@ -598,7 +598,7 @@ canvas {
   letter-spacing: 1px;
 }
 
-.admin-status-badge {
+.admin-status-badge, .admin-suite-pill {
   background: linear-gradient(90deg, rgba(0, 255, 170, 0.2), rgba(0, 240, 255, 0.2));
   border: 1px solid #00ffaa;
   color: #00ffaa;
@@ -610,10 +610,31 @@ canvas {
   cursor: pointer;
   box-shadow: 0 0 15px rgba(0, 255, 170, 0.4);
   transition: all 0.2s ease;
+  animation: pulseGlow 2.5s infinite alternate;
 }
-.admin-status-badge:hover {
+.admin-status-badge:hover, .admin-suite-pill:hover {
   background: rgba(0, 255, 170, 0.35);
   transform: scale(1.05);
+  box-shadow: 0 0 22px rgba(0, 255, 170, 0.7);
+}
+
+.admin-suite-hud-pill {
+  background: rgba(0, 255, 170, 0.18);
+  border: 1px solid #00ffaa;
+  color: #00ffaa;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 170, 0.3);
+}
+.admin-suite-hud-pill:hover {
+  background: #00ffaa;
+  color: #000;
+  box-shadow: 0 0 18px rgba(0, 255, 170, 0.8);
 }
 
 .admin-login-link {

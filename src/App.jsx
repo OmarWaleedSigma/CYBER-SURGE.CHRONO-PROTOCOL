@@ -9,7 +9,7 @@ import UpgradeModal from './components/UpgradeModal.jsx';
 import GameOverModal from './components/GameOverModal.jsx';
 import PauseModal from './components/PauseModal.jsx';
 import LevelClearModal from './components/LevelClearModal.jsx';
-import AdminBar from './components/AdminBar.jsx';
+import AdminModal from './components/AdminModal.jsx';
 
 export default function App() {
   const canvasRef = useRef(null);
@@ -50,6 +50,8 @@ export default function App() {
     }
   });
 
+  // Admin Modal Console State
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [godModeActive, setGodModeActive] = useState(false);
 
   // HUD Realtime State
@@ -234,6 +236,7 @@ export default function App() {
       engineRef.current.gems = 0;
     }
     setGodModeActive(false);
+    setIsAdminModalOpen(false);
     sounds.playHit();
   };
 
@@ -390,24 +393,18 @@ export default function App() {
 
   return (
     <>
-      {/* Dedicated Admin Action Bar - Always visible across menus and active combat for Admin accounts */}
-      {isAdmin && (
-        <AdminBar
-          onAddCoins={handleAdminAddCoins}
-          onAddGems={handleAdminAddGems}
-          onUnlockAllShips={handleAdminUnlockAll}
-          onSetBossKills={handleAdminSetBossKills}
-          onToggleGodMode={handleAdminToggleGodMode}
-          godModeActive={godModeActive}
-          onNukeEnemies={handleAdminNuke}
-          onSkipWave={handleAdminSkipWave}
-          onLogout={handleAdminLogout}
-          inGame={gameState === 'PLAYING' || gameState === 'PAUSED'}
-        />
-      )}
-
       {/* Top Floating Controls */}
-      <div className={`top-controls ${isAdmin ? 'with-admin-bar' : ''}`}>
+      <div className="top-controls">
+        {isAdmin && (
+          <div
+            className="icon-btn admin-btn-hud"
+            title="Open Admin Command Suite"
+            onClick={() => setIsAdminModalOpen(true)}
+            style={{ color: '#00ffaa', borderColor: '#00ffaa' }}
+          >
+            ⚡
+          </div>
+        )}
         {gameState === 'PLAYING' && (
           <div
             className="icon-btn"
@@ -440,6 +437,7 @@ export default function App() {
           gems={gems}
           godMode={godModeActive}
           isAdmin={isAdmin}
+          onOpenAdminSuite={() => setIsAdminModalOpen(true)}
         />
       )}
 
@@ -460,6 +458,7 @@ export default function App() {
           isAdmin={isAdmin}
           currentUser={currentUser}
           onSwitchUser={handleSwitchUser}
+          onOpenAdminSuite={() => setIsAdminModalOpen(true)}
         />
       )}
 
@@ -505,6 +504,22 @@ export default function App() {
           gems={gems}
         />
       )}
+
+      {/* Admin Command Suite Modal */}
+      <AdminModal
+        isOpen={isAdminModalOpen}
+        onClose={() => setIsAdminModalOpen(false)}
+        onLogout={handleAdminLogout}
+        onAddCoins={handleAdminAddCoins}
+        onAddGems={handleAdminAddGems}
+        onUnlockAllShips={handleAdminUnlockAll}
+        onSetBossKills={handleAdminSetBossKills}
+        onToggleGodMode={handleAdminToggleGodMode}
+        godModeActive={godModeActive}
+        onNukeEnemies={handleAdminNuke}
+        onSkipWave={handleAdminSkipWave}
+        inGame={gameState === 'PLAYING' || gameState === 'PAUSED'}
+      />
     </>
   );
 }
