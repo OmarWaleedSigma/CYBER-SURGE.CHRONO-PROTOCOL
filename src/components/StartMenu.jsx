@@ -13,8 +13,8 @@ export default function StartMenu({
   unlockedShips,
   onBuyShip,
   isAdmin,
-  onOpenAdminPrompt,
-  onOpenAdminPanel
+  currentUser,
+  onSwitchUser
 }) {
   const [purchaseMsg, setPurchaseMsg] = useState(null);
 
@@ -36,8 +36,13 @@ export default function StartMenu({
         CHRONO PROTOCOL 2088
       </div>
 
-      {/* Currency & Career Status Bar */}
+      {/* Currency & User Career Status Bar */}
       <div className="menu-status-bar">
+        <div className="currency-pill user-pill">
+          <span className="currency-icon">👤</span>
+          <span className="currency-val">{currentUser || 'PILOT'}</span>
+          {isAdmin && <span className="admin-inline-tag">ADMIN</span>}
+        </div>
         <div className="currency-pill coins-pill">
           <span className="currency-icon">🪙</span>
           <span className="currency-val">{coins}</span>
@@ -54,15 +59,9 @@ export default function StartMenu({
           <span className="currency-label">TITANS PURGED</span>
         </div>
 
-        {isAdmin ? (
-          <button className="admin-status-badge" onClick={onOpenAdminPanel} title="Open Admin Control Panel">
-            ⚡ ADMIN ACCESS ACTIVE
-          </button>
-        ) : (
-          <button className="admin-login-link" onClick={onOpenAdminPrompt}>
-            🔒 ADMIN LOGIN
-          </button>
-        )}
+        <button className="user-switch-btn" onClick={onSwitchUser} title="Switch Account / Terminal Logout">
+          ⇄ SWITCH USER
+        </button>
       </div>
 
       <div className="screen-subtitle" style={{ marginBottom: 14, fontSize: 13 }}>

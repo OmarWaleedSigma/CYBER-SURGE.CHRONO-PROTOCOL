@@ -518,6 +518,18 @@ class CyberBoss extends Enemy {
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center';
     ctx.fillText(this.bossName, this.x, this.y - this.radius - 38);
+
+    // Telegraph danger laser indicator right before special ability fires
+    if (this.specialAttackTimer < 0.6 && this.specialAttackTimer > 0) {
+      ctx.strokeStyle = 'rgba(255, 0, 85, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius + 35, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
     ctx.restore();
   }
 }
@@ -667,6 +679,7 @@ class CyberCoinDrop {
   }
   apply(game) {
     game.addCoins(this.amount);
+    sounds.playCoin();
     game.floatingTexts.push(new FloatingText(`+${this.amount} COIN${this.amount > 1 ? 'S' : ''}`, this.x - 20, this.y - 25, '#ffe600', 16));
   }
   draw(ctx) {
@@ -711,6 +724,7 @@ class CyberGemDrop {
   }
   apply(game) {
     game.addGems(this.amount);
+    sounds.playGem();
     game.floatingTexts.push(new FloatingText(`+${this.amount} GEM${this.amount > 1 ? 'S' : ''}!`, this.x - 25, this.y - 30, '#00f0ff', 18));
   }
   draw(ctx) {
@@ -1184,6 +1198,9 @@ export class GameEngine {
     this.powerups = [];
     this.drones = [];
     this.screenShake = 0;
+    this.enemiesPurgedRun = 0;
+    this.coinsCollectedRun = 0;
+    this.gemsCollectedRun = 0;
 
     this.upgrades = {
       multishot: 0,
@@ -1467,6 +1484,9 @@ export class GameEngine {
     this.wave = 1;
     this.timeElapsed = 0;
     this.bossActive = false;
+    this.enemiesPurgedRun = 0;
+    this.coinsCollectedRun = 0;
+    this.gemsCollectedRun = 0;
 
     this.level = 1;
     this.exp = 0;
@@ -1520,10 +1540,11 @@ export class GameEngine {
 
   spawnBoss() {
     this.bossActive = true;
+    sounds.playBossWarning();
     const boss = new CyberBoss(this.canvas.width / 2, -100, this.wave);
     this.enemies.push(boss);
     this.floatingTexts.push(new FloatingText('WARNING: CYBER-TITAN DETECTED', this.canvas.width / 2 - 190, 160, '#ff0055', 28));
-    this.addScreenShake(20);
+    this.addScreenShake(24);
   }
 
   addScreenShake(amount) {
@@ -1537,11 +1558,13 @@ export class GameEngine {
 
   addCoins(amount) {
     this.coins += amount;
+    this.coinsCollectedRun += amount;
     sessionStorage.setItem('cyber_coins', this.coins.toString());
   }
 
   addGems(amount) {
     this.gems += amount;
+    this.gemsCollectedRun += amount;
     sessionStorage.setItem('cyber_gems', this.gems.toString());
   }
 
@@ -1601,7 +1624,10 @@ export class GameEngine {
       this.onGameOver({
         score: this.score,
         wave: this.wave,
-        timeElapsed: this.timeElapsed
+        timeElapsed: this.timeElapsed,
+        enemiesPurged: this.enemiesPurgedRun,
+        coinsCollected: this.coinsCollectedRun,
+        gemsCollected: this.gemsCollectedRun
       });
     }
   }
@@ -1728,6 +1754,13 @@ export class GameEngine {
           enemy.takeDamage(b.damage);
           b.pierceCount--;
 
+          // Floating damage number on critical or heavy hits
+          if (b.isCrit || enemy.isBoss) {
+            const dmgColor = b.isCrit ? '#ffe600' : '#ff007f';
+            const dmgSize = b.isCrit ? 14 : 11;
+            this.floatingTexts.push(new FloatingText(`${Math.round(b.damage)}`, enemy.x + (Math.random() * 24 - 12), enemy.y - 15 - Math.random() * 10, dmgColor, dmgSize));
+          }
+
           for (let p = 0; p < 4; p++) {
             this.particles.push(new Particle(
               b.x, b.y,
@@ -1763,7 +1796,11 @@ export class GameEngine {
       this.state = 'LEVEL_CLEAR';
       sounds.playPowerup();
       if (this.onLevelClear) {
-        this.onLevelClear(this.wave, this.score);
+        this.onLevelClear(this.wave, this.score, {
+          enemiesPurged: this.enemiesPurgedRun,
+          coinsCollected: this.coinsCollectedRun,
+          gemsCollected: this.gemsCollectedRun
+        });
       }
     }
 
@@ -1771,13 +1808,17 @@ export class GameEngine {
       const pup = this.powerups[i];
       pup.update(worldDt);
       const d = Math.hypot(pup.x - this.player.x, pup.y - this.player.y);
-      if (d < 160) {
-        pup.x += (this.player.x - pup.x) * 0.1;
-        pup.y += (this.player.y - pup.y) * 0.1;
+      // Magnetic pull: Coins & Gems have wider, stronger magnet attraction
+      const isValuable = pup instanceof CyberCoinDrop || pup instanceof CyberGemDrop;
+      const magnetRadius = isValuable ? 220 : 160;
+      if (d < magnetRadius && d > 0) {
+        const pullFactor = isValuable ? Math.min(0.28, (1 - d / magnetRadius) * 0.35 + 0.08) : 0.1;
+        pup.x += (this.player.x - pup.x) * pullFactor;
+        pup.y += (this.player.y - pup.y) * pullFactor;
       }
       if (d < pup.radius + this.player.radius) {
         pup.apply(this);
-        sounds.playPowerup();
+        if (!isValuable) sounds.playPowerup();
         this.powerups.splice(i, 1);
       } else if (pup.isExpired()) {
         this.powerups.splice(i, 1);
@@ -1799,6 +1840,7 @@ export class GameEngine {
   }
 
   onEnemyDefeated(enemy) {
+    this.enemiesPurgedRun++;
     sounds.playExplosion(enemy.isBoss);
     this.addScore(enemy.scoreValue);
     this.addCombo();
@@ -1873,7 +1915,11 @@ export class GameEngine {
       setTimeout(() => {
         this.state = 'LEVEL_CLEAR';
         if (this.onLevelClear) {
-          this.onLevelClear(this.wave, this.score);
+          this.onLevelClear(this.wave, this.score, {
+            enemiesPurged: this.enemiesPurgedRun,
+            coinsCollected: this.coinsCollectedRun,
+            gemsCollected: this.gemsCollectedRun
+          });
         }
       }, 2000);
     }

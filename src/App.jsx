@@ -2,17 +2,26 @@ import React, { useState, useEffect, useRef } from 'react';
 import { sounds } from './engine/sound.js';
 import { GameEngine } from './engine/gameEngine.js';
 import { CHARACTERS } from './data/gameData.js';
+import LoginPage from './components/LoginPage.jsx';
 import StartMenu from './components/StartMenu.jsx';
 import HUD from './components/HUD.jsx';
 import UpgradeModal from './components/UpgradeModal.jsx';
 import GameOverModal from './components/GameOverModal.jsx';
 import PauseModal from './components/PauseModal.jsx';
 import LevelClearModal from './components/LevelClearModal.jsx';
-import AdminModal from './components/AdminModal.jsx';
+import AdminBar from './components/AdminBar.jsx';
 
 export default function App() {
   const canvasRef = useRef(null);
   const engineRef = useRef(null);
+
+  // Authentication & Session User State
+  const [currentUser, setCurrentUser] = useState(() => {
+    return sessionStorage.getItem('cyber_user_name') || null;
+  });
+  const [isAdmin, setIsAdmin] = useState(() => {
+    return sessionStorage.getItem('cyber_admin_mode') === 'true';
+  });
 
   const [gameState, setGameState] = useState('TITLE'); // 'TITLE' | 'PLAYING' | 'PAUSED' | 'LEVEL_CLEAR' | 'UPGRADING' | 'GAMEOVER'
   const [bossesDefeated, setBossesDefeated] = useState(() => {
@@ -41,11 +50,6 @@ export default function App() {
     }
   });
 
-  // Admin Account State
-  const [isAdmin, setIsAdmin] = useState(() => {
-    return sessionStorage.getItem('cyber_admin_mode') === 'true';
-  });
-  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [godModeActive, setGodModeActive] = useState(false);
 
   // HUD Realtime State
@@ -71,8 +75,21 @@ export default function App() {
   // Modals Data
   const [upgradeChoices, setUpgradeChoices] = useState([]);
   const [currentRanks, setCurrentRanks] = useState({});
-  const [gameOverStats, setGameOverStats] = useState({ score: 0, wave: 1, timeElapsed: 0 });
-  const [levelClearInfo, setLevelClearInfo] = useState({ wave: 1, score: 0 });
+  const [gameOverStats, setGameOverStats] = useState({
+    score: 0,
+    wave: 1,
+    timeElapsed: 0,
+    enemiesPurged: 0,
+    coinsCollected: 0,
+    gemsCollected: 0
+  });
+  const [levelClearInfo, setLevelClearInfo] = useState({
+    wave: 1,
+    score: 0,
+    enemiesPurged: 0,
+    coinsCollected: 0,
+    gemsCollected: 0
+  });
 
   // Sync state from sessionStorage
   const refreshStorageState = () => {
@@ -113,9 +130,15 @@ export default function App() {
         // onPause callback
         setGameState('PAUSED');
       },
-      (waveCleared, currentScore) => {
+      (waveCleared, currentScore, extra) => {
         // onLevelClear callback
-        setLevelClearInfo({ wave: waveCleared, score: currentScore });
+        setLevelClearInfo({
+          wave: waveCleared,
+          score: currentScore,
+          enemiesPurged: extra ? extra.enemiesPurged : 0,
+          coinsCollected: extra ? extra.coinsCollected : 0,
+          gemsCollected: extra ? extra.gemsCollected : 0
+        });
         setGameState('LEVEL_CLEAR');
         refreshStorageState();
       }
@@ -131,6 +154,19 @@ export default function App() {
       engine.destroy();
     };
   }, []);
+
+  const handleLoginSuccess = ({ username, isAdmin: adminRole }) => {
+    setCurrentUser(username);
+    setIsAdmin(adminRole);
+    sessionStorage.setItem('cyber_user_name', username);
+    sessionStorage.setItem('cyber_admin_mode', adminRole ? 'true' : 'false');
+
+    if (engineRef.current) {
+      engineRef.current.isAdmin = adminRole;
+      engineRef.current.syncCurrencies();
+    }
+    sounds.playPowerup();
+  };
 
   const handleSelectChar = (charId) => {
     setSelectedCharId(charId);
@@ -158,7 +194,7 @@ export default function App() {
     sessionStorage.setItem('cyber_unlocked_ships', JSON.stringify(updated));
 
     handleSelectChar(char.id);
-    sounds.playPowerup();
+    sounds.playPurchase();
 
     if (engineRef.current) {
       engineRef.current.syncCurrencies();
@@ -167,22 +203,7 @@ export default function App() {
     return { success: true, msg: `CHASSIS UNLOCKED & EQUIPPED: ${char.name}!` };
   };
 
-  // Admin Account Handler
-  const handleAdminLogin = (key) => {
-    // Secret admin keys
-    const validKeys = ['ADMIN2088', 'ADMIN', 'CYBERROOT', 'OMAR'];
-    if (validKeys.includes(key.toUpperCase())) {
-      setIsAdmin(true);
-      sessionStorage.setItem('cyber_admin_mode', 'true');
-      if (engineRef.current) {
-        engineRef.current.isAdmin = true;
-      }
-      sounds.playPowerup();
-      return { success: true };
-    }
-    return { success: false };
-  };
-
+  // Admin Actions
   const handleAdminLogout = () => {
     // Reset all admin state
     setIsAdmin(false);
@@ -213,8 +234,13 @@ export default function App() {
       engineRef.current.gems = 0;
     }
     setGodModeActive(false);
-    setIsAdminModalOpen(false);
     sounds.playHit();
+  };
+
+  const handleSwitchUser = () => {
+    handleAdminLogout();
+    sessionStorage.removeItem('cyber_user_name');
+    setCurrentUser(null);
   };
 
   const handleAdminAddCoins = (amount) => {
@@ -224,6 +250,7 @@ export default function App() {
     if (engineRef.current) {
       engineRef.current.coins = next;
     }
+    sounds.playCoin();
   };
 
   const handleAdminAddGems = (amount) => {
@@ -233,6 +260,7 @@ export default function App() {
     if (engineRef.current) {
       engineRef.current.gems = next;
     }
+    sounds.playGem();
   };
 
   const handleAdminUnlockAll = () => {
@@ -355,20 +383,31 @@ export default function App() {
     }
   };
 
+  // If user is not logged in yet, present the full Login Terminal page!
+  if (!currentUser) {
+    return <LoginPage onLoginSuccess={handleLoginSuccess} />;
+  }
+
   return (
     <>
+      {/* Dedicated Admin Action Bar - Always visible across menus and active combat for Admin accounts */}
+      {isAdmin && (
+        <AdminBar
+          onAddCoins={handleAdminAddCoins}
+          onAddGems={handleAdminAddGems}
+          onUnlockAllShips={handleAdminUnlockAll}
+          onSetBossKills={handleAdminSetBossKills}
+          onToggleGodMode={handleAdminToggleGodMode}
+          godModeActive={godModeActive}
+          onNukeEnemies={handleAdminNuke}
+          onSkipWave={handleAdminSkipWave}
+          onLogout={handleAdminLogout}
+          inGame={gameState === 'PLAYING' || gameState === 'PAUSED'}
+        />
+      )}
+
       {/* Top Floating Controls */}
-      <div className="top-controls">
-        {isAdmin && (
-          <div
-            className="icon-btn admin-btn-hud"
-            title="Admin Console"
-            onClick={() => setIsAdminModalOpen(true)}
-            style={{ color: '#00ffaa', borderColor: '#00ffaa' }}
-          >
-            ⚡
-          </div>
-        )}
+      <div className={`top-controls ${isAdmin ? 'with-admin-bar' : ''}`}>
         {gameState === 'PLAYING' && (
           <div
             className="icon-btn"
@@ -401,7 +440,6 @@ export default function App() {
           gems={gems}
           godMode={godModeActive}
           isAdmin={isAdmin}
-          onOpenAdminPanel={() => setIsAdminModalOpen(true)}
         />
       )}
 
@@ -420,8 +458,8 @@ export default function App() {
           unlockedShips={unlockedShips}
           onBuyShip={handleBuyShip}
           isAdmin={isAdmin}
-          onOpenAdminPrompt={() => setIsAdminModalOpen(true)}
-          onOpenAdminPanel={() => setIsAdminModalOpen(true)}
+          currentUser={currentUser}
+          onSwitchUser={handleSwitchUser}
         />
       )}
 
@@ -442,6 +480,9 @@ export default function App() {
           onSaveAndExit={handleSaveAndExit}
           coins={coins}
           gems={gems}
+          enemiesPurged={levelClearInfo.enemiesPurged}
+          coinsCollected={levelClearInfo.coinsCollected}
+          gemsCollected={levelClearInfo.gemsCollected}
         />
       )}
 
@@ -464,24 +505,6 @@ export default function App() {
           gems={gems}
         />
       )}
-
-      {/* Admin Account & Dev Panel Modal */}
-      <AdminModal
-        isOpen={isAdminModalOpen}
-        onClose={() => setIsAdminModalOpen(false)}
-        isAdmin={isAdmin}
-        onLogin={handleAdminLogin}
-        onLogout={handleAdminLogout}
-        onAddCoins={handleAdminAddCoins}
-        onAddGems={handleAdminAddGems}
-        onUnlockAllShips={handleAdminUnlockAll}
-        onSetBossKills={handleAdminSetBossKills}
-        onToggleGodMode={handleAdminToggleGodMode}
-        godModeActive={godModeActive}
-        onNukeEnemies={handleAdminNuke}
-        onSkipWave={handleAdminSkipWave}
-        inGame={gameState === 'PLAYING' || gameState === 'PAUSED'}
-      />
     </>
   );
 }

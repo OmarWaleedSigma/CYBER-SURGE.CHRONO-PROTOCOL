@@ -944,3 +944,330 @@ canvas {
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #cbd5e1;
 }
+
+/* ==========================================================================
+   AUTHENTICATION LOGIN TERMINAL SCREEN
+   ========================================================================== */
+.login-screen-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #070e28 0%, #03040c 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.login-card {
+  background: rgba(10, 16, 40, 0.92);
+  border: 2px solid #00f0ff;
+  border-radius: 16px;
+  box-shadow: 0 0 50px rgba(0, 240, 255, 0.35);
+  width: 90%;
+  max-width: 480px;
+  padding: 36px 32px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.login-brand {
+  font-family: 'Orbitron', monospace;
+  font-size: 32px;
+  font-weight: 900;
+  color: #00f0ff;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.8);
+}
+
+.login-subbrand {
+  font-family: 'Orbitron', monospace;
+  font-size: 13px;
+  color: #ff007f;
+  letter-spacing: 3px;
+  margin-top: 4px;
+}
+
+.login-tagline {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 16px 0 24px 0;
+  line-height: 1.5;
+}
+
+.login-form {
+  text-align: left;
+}
+
+.login-field {
+  margin-bottom: 18px;
+}
+
+.login-label {
+  display: block;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #00ffaa;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.login-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(3, 7, 20, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: 'Orbitron', monospace;
+  font-size: 13px;
+  color: #fff;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.login-input:focus {
+  border-color: #00ffaa;
+  box-shadow: 0 0 18px rgba(0, 255, 170, 0.4);
+  background: rgba(6, 12, 30, 0.95);
+}
+
+.login-submit-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.login-alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.login-alert.error {
+  background: rgba(255, 0, 85, 0.2);
+  border: 1px solid #ff0055;
+  color: #ff3377;
+}
+.login-alert.success {
+  background: rgba(0, 255, 170, 0.2);
+  border: 1px solid #00ffaa;
+  color: #00ffaa;
+}
+
+.login-footer-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 9px;
+  color: #64748b;
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   PERSISTENT TOP ADMIN ACTION SUITE BAR
+   ========================================================================== */
+.admin-actions-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  background: rgba(6, 12, 28, 0.95);
+  border-bottom: 2px solid #00ffaa;
+  box-shadow: 0 4px 25px rgba(0, 255, 170, 0.3);
+  padding: 8px 18px;
+  box-sizing: border-box;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  backdrop-filter: blur(10px);
+  animation: slideDown 0.3s ease;
+}
+
+.admin-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+}
+
+.admin-bar-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #00ffaa;
+}
+
+.admin-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #00ffaa;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00ffaa;
+  animation: pulse 1.2s infinite;
+}
+
+.admin-bar-desc {
+  color: #94a3b8;
+  font-size: 10px;
+  font-family: system-ui, -apple-system, sans-serif;
+  margin-left: 6px;
+}
+
+.admin-bar-logout-btn {
+  background: rgba(255, 0, 85, 0.18);
+  border: 1px solid #ff0055;
+  color: #ff3377;
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.admin-bar-logout-btn:hover {
+  background: #ff0055;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 0, 85, 0.6);
+}
+
+.admin-bar-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.admin-bar-btn {
+  background: rgba(14, 24, 52, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  color: #e2e8f0;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.admin-bar-btn:hover {
+  border-color: #00ffaa;
+  color: #00ffaa;
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px rgba(0, 255, 170, 0.35);
+}
+
+.admin-bar-btn.max-btn {
+  border-color: #ffe600;
+  color: #ffe600;
+  background: rgba(38, 32, 6, 0.7);
+}
+.admin-bar-btn.max-btn:hover {
+  box-shadow: 0 0 14px rgba(255, 230, 0, 0.5);
+}
+
+.admin-bar-btn.unlock-btn {
+  border-color: #ff007f;
+  color: #ff007f;
+}
+.admin-bar-btn.unlock-btn:hover {
+  box-shadow: 0 0 14px rgba(255, 0, 127, 0.5);
+}
+
+.admin-bar-btn.danger-btn {
+  border-color: #ff0055;
+  color: #ff0055;
+}
+.admin-bar-btn.danger-btn:hover {
+  background: #ff0055;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 0, 85, 0.6);
+}
+
+.admin-bar-btn.active-god {
+  background: #00ffaa;
+  color: #000;
+  border-color: #00ffaa;
+  box-shadow: 0 0 12px rgba(0, 255, 170, 0.6);
+}
+
+/* Offset top controls when admin bar is active */
+.top-controls.with-admin-bar {
+  top: 76px;
+}
+
+/* User Pill in Start Menu */
+.user-pill {
+  border-color: rgba(0, 240, 255, 0.4);
+}
+.admin-inline-tag {
+  background: #00ffaa;
+  color: #000;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 2px 5px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+
+.user-switch-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #cbd5e1;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  padding: 5px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.user-switch-btn:hover {
+  border-color: #00f0ff;
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.12);
+}
+
+/* End-of-Run Detailed Summary Box */
+.run-summary-box {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 0, 85, 0.4);
+  border-radius: 10px;
+  padding: 10px 18px;
+  margin-bottom: 16px;
+}
+
+.run-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Orbitron', monospace;
+}
+.run-stat-label {
+  font-size: 9px;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+.run-stat-val {
+  font-size: 15px;
+  font-weight: 800;
+  margin-top: 2px;
+}
