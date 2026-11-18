@@ -42,13 +42,15 @@ export default function StartMenu({
       <div className="menu-status-bar">
         {/* User Account / Profile Button */}
         <button
-          className="currency-pill user-profile-pill"
+          className={`currency-pill user-profile-pill ${isAdmin ? 'admin-active' : ''}`}
           onClick={onOpenAccountModal}
           title="Account Manager: Sign In, Sign Up, Switch Pilot"
         >
           <span className="currency-icon">👤</span>
-          <span className="currency-val">{currentUser || 'PILOT'}</span>
-          {isAdmin && <span className="admin-inline-tag">ADMIN</span>}
+          <span className={`currency-val user-name-val ${isAdmin ? 'user-name-admin' : 'user-name-pilot'}`}>
+            {isAdmin ? 'ADMIN' : (currentUser || 'PILOT')}
+          </span>
+          {isAdmin && <span className="admin-inline-tag">ROOT</span>}
           <span className="account-switch-hint">⇄</span>
         </button>
 

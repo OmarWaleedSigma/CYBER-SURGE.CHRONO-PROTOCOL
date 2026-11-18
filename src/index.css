@@ -610,6 +610,23 @@ canvas {
   transform: translateY(-2px);
   box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
 }
+.user-profile-pill.admin-active {
+  border-color: #00ffaa;
+  background: rgba(4, 28, 20, 0.95);
+  box-shadow: 0 0 18px rgba(0, 255, 170, 0.35);
+}
+
+.user-name-val.user-name-admin {
+  color: #00ffaa !important;
+  text-shadow: 0 0 10px rgba(0, 255, 170, 0.8);
+  font-weight: 900;
+}
+
+.user-name-val.user-name-pilot {
+  color: #ffffff !important;
+  text-shadow: none;
+  font-weight: 700;
+}
 .account-switch-hint {
   font-size: 11px;
   color: #00f0ff;
