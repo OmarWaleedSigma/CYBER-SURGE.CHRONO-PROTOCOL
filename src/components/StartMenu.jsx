@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 
 export default function StartMenu({
   characters,
@@ -14,8 +14,9 @@ export default function StartMenu({
   onBuyShip,
   isAdmin,
   currentUser,
-  onSwitchUser,
-  onOpenAdminSuite
+  onOpenAccountModal,
+  onOpenAdminPrompt,
+  onOpenAdminPanel
 }) {
   const [purchaseMsg, setPurchaseMsg] = useState(null);
 
@@ -39,11 +40,18 @@ export default function StartMenu({
 
       {/* Currency & User Career Status Bar */}
       <div className="menu-status-bar">
-        <div className="currency-pill user-pill">
+        {/* User Account / Profile Button */}
+        <button
+          className="currency-pill user-profile-pill"
+          onClick={onOpenAccountModal}
+          title="Account Manager: Sign In, Sign Up, Switch Pilot"
+        >
           <span className="currency-icon">👤</span>
           <span className="currency-val">{currentUser || 'PILOT'}</span>
           {isAdmin && <span className="admin-inline-tag">ADMIN</span>}
-        </div>
+          <span className="account-switch-hint">⇄</span>
+        </button>
+
         <div className="currency-pill coins-pill">
           <span className="currency-icon">🪙</span>
           <span className="currency-val">{coins}</span>
@@ -60,20 +68,15 @@ export default function StartMenu({
           <span className="currency-label">TITANS PURGED</span>
         </div>
 
-        {/* The dedicated button pill that used to be "Admin Login", now exclusively "Admin Command Suite" for admin accounts */}
-        {isAdmin && (
-          <button
-            className="admin-suite-pill"
-            onClick={onOpenAdminSuite}
-            title="Open Administrative Command Suite"
-          >
+        {isAdmin ? (
+          <button className="admin-status-badge" onClick={onOpenAdminPanel} title="Open Admin Command Suite">
             ⚡ ADMIN COMMAND SUITE
           </button>
+        ) : (
+          <button className="admin-login-link" onClick={onOpenAdminPrompt}>
+            🔒 ADMIN COMMAND SUITE
+          </button>
         )}
-
-        <button className="user-switch-btn" onClick={onSwitchUser} title="Switch Account / Terminal Logout">
-          ⇄ SWITCH USER
-        </button>
       </div>
 
       <div className="screen-subtitle" style={{ marginBottom: 14, fontSize: 13 }}>

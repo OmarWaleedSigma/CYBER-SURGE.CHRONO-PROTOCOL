@@ -1,16 +1,6 @@
-import React from 'react';
+﻿import React from 'react';
 
-export default function LevelClearModal({
-  waveCompleted,
-  score,
-  onNextLevel,
-  onSaveAndExit,
-  coins,
-  gems,
-  enemiesPurged,
-  coinsCollected,
-  gemsCollected
-}) {
+export default function LevelClearModal({ waveCompleted, score, onNextLevel, onSaveAndExit, coins, gems }) {
   const isBossAhead = (waveCompleted + 1) % 5 === 0;
 
   return (
@@ -22,24 +12,8 @@ export default function LevelClearModal({
         WAVE {waveCompleted} CLEARED • CURRENT SCORE: <strong style={{ color: '#00f0ff' }}>{score}</strong>
       </div>
 
-      {/* Sector Performance Debrief */}
-      <div className="run-summary-box" style={{ borderColor: 'rgba(0, 255, 170, 0.4)' }}>
-        <div className="run-stat-item">
-          <span className="run-stat-label">👾 ENEMIES PURGED</span>
-          <span className="run-stat-val" style={{ color: '#00ffaa' }}>{enemiesPurged || 0}</span>
-        </div>
-        <div className="run-stat-item">
-          <span className="run-stat-label">🪙 MISSION COINS</span>
-          <span className="run-stat-val" style={{ color: '#ffe600' }}>+{coinsCollected || 0}</span>
-        </div>
-        <div className="run-stat-item">
-          <span className="run-stat-label">💎 MISSION GEMS</span>
-          <span className="run-stat-val" style={{ color: '#00f0ff' }}>+{gemsCollected || 0}</span>
-        </div>
-      </div>
-
-      <div className="modal-currency-pill" style={{ marginBottom: 18 }}>
-        <span>🪙 VAULT BALANCE: <strong style={{ color: '#ffe600' }}>{coins}</strong></span>
+      <div className="modal-currency-pill" style={{ marginBottom: 20 }}>
+        <span>🪙 VAULT COINS: <strong style={{ color: '#ffe600' }}>{coins}</strong></span>
         <span style={{ margin: '0 12px' }}>•</span>
         <span>💎 VAULT GEMS: <strong style={{ color: '#00f0ff' }}>{gems}</strong></span>
       </div>
@@ -54,7 +28,7 @@ export default function LevelClearModal({
           fontFamily: 'Orbitron',
           fontSize: 13,
           letterSpacing: 2,
-          marginBottom: 20,
+          marginBottom: 24,
           animation: 'pulseTitle 2s infinite alternate'
         }}>
           ⚠️ HIGH-ENERGY SIGNATURE: CYBER-TITAN BOSS IMMINENT!

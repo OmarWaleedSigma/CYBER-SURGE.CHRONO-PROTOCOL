@@ -1,4 +1,4 @@
-class SoundController {
+﻿class SoundController {
   constructor() {
     this.ctx = null;
     this.masterGain = null;
@@ -154,8 +154,8 @@ class SoundController {
     const gain = this.ctx.createGain();
     const now = this.ctx.currentTime;
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(987.77, now); // B5
-    osc.frequency.setValueAtTime(1318.51, now + 0.06); // E6
+    osc.frequency.setValueAtTime(987.77, now);
+    osc.frequency.setValueAtTime(1318.51, now + 0.06);
     gain.gain.setValueAtTime(0.18, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
     osc.connect(gain);

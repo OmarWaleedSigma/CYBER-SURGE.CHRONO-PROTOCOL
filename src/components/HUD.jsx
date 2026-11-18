@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 export default function HUD({
   hp,
@@ -17,7 +17,7 @@ export default function HUD({
   gems,
   godMode,
   isAdmin,
-  onOpenAdminSuite
+  onOpenAdminPanel
 }) {
   const hpPct = Math.max(0, Math.min(100, (hp / maxHp) * 100));
   const energyPct = Math.max(0, Math.min(100, (energy / maxEnergy) * 100));
@@ -76,11 +76,11 @@ export default function HUD({
           {isAdmin && (
             <div style={{ marginTop: 6 }}>
               <button
-                className="admin-suite-hud-pill"
-                onClick={onOpenAdminSuite}
-                title="Open Administrative Command Suite"
+                className="hud-admin-pill"
+                onClick={onOpenAdminPanel}
+                title="Open Admin Tactical Console"
               >
-                ⚡ ADMIN COMMAND SUITE {godMode ? '[GOD ON]' : ''}
+                ⚡ ADMIN {godMode ? '[GOD ON]' : '[PANEL]'}
               </button>
             </div>
           )}

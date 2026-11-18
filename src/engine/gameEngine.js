@@ -1,4 +1,4 @@
-import { sounds } from './sound.js';
+﻿import { sounds } from './sound.js';
 import { CHARACTERS, UPGRADE_POOL } from '../data/gameData.js';
 
 class Particle {
@@ -1198,9 +1198,6 @@ export class GameEngine {
     this.powerups = [];
     this.drones = [];
     this.screenShake = 0;
-    this.enemiesPurgedRun = 0;
-    this.coinsCollectedRun = 0;
-    this.gemsCollectedRun = 0;
 
     this.upgrades = {
       multishot: 0,
@@ -1362,7 +1359,7 @@ export class GameEngine {
     }
   }
 
-  saveCampaignProgress() {
+  saveCampaignProgress(customKey = null) {
     const saveData = {
       score: this.score,
       wave: this.wave,
@@ -1377,7 +1374,8 @@ export class GameEngine {
       coins: this.coins,
       gems: this.gems
     };
-    sessionStorage.setItem('cyber_saved_campaign', JSON.stringify(saveData));
+    const key = customKey || 'cyber_saved_campaign';
+    sessionStorage.setItem(key, JSON.stringify(saveData));
     return saveData;
   }
 
@@ -1484,9 +1482,6 @@ export class GameEngine {
     this.wave = 1;
     this.timeElapsed = 0;
     this.bossActive = false;
-    this.enemiesPurgedRun = 0;
-    this.coinsCollectedRun = 0;
-    this.gemsCollectedRun = 0;
 
     this.level = 1;
     this.exp = 0;
@@ -1558,13 +1553,11 @@ export class GameEngine {
 
   addCoins(amount) {
     this.coins += amount;
-    this.coinsCollectedRun += amount;
     sessionStorage.setItem('cyber_coins', this.coins.toString());
   }
 
   addGems(amount) {
     this.gems += amount;
-    this.gemsCollectedRun += amount;
     sessionStorage.setItem('cyber_gems', this.gems.toString());
   }
 
@@ -1624,10 +1617,7 @@ export class GameEngine {
       this.onGameOver({
         score: this.score,
         wave: this.wave,
-        timeElapsed: this.timeElapsed,
-        enemiesPurged: this.enemiesPurgedRun,
-        coinsCollected: this.coinsCollectedRun,
-        gemsCollected: this.gemsCollectedRun
+        timeElapsed: this.timeElapsed
       });
     }
   }
@@ -1796,11 +1786,7 @@ export class GameEngine {
       this.state = 'LEVEL_CLEAR';
       sounds.playPowerup();
       if (this.onLevelClear) {
-        this.onLevelClear(this.wave, this.score, {
-          enemiesPurged: this.enemiesPurgedRun,
-          coinsCollected: this.coinsCollectedRun,
-          gemsCollected: this.gemsCollectedRun
-        });
+        this.onLevelClear(this.wave, this.score);
       }
     }
 
@@ -1840,7 +1826,6 @@ export class GameEngine {
   }
 
   onEnemyDefeated(enemy) {
-    this.enemiesPurgedRun++;
     sounds.playExplosion(enemy.isBoss);
     this.addScore(enemy.scoreValue);
     this.addCombo();
@@ -1915,11 +1900,7 @@ export class GameEngine {
       setTimeout(() => {
         this.state = 'LEVEL_CLEAR';
         if (this.onLevelClear) {
-          this.onLevelClear(this.wave, this.score, {
-            enemiesPurged: this.enemiesPurgedRun,
-            coinsCollected: this.coinsCollectedRun,
-            gemsCollected: this.gemsCollectedRun
-          });
+          this.onLevelClear(this.wave, this.score);
         }
       }, 2000);
     }
